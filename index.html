@@ -1,0 +1,2303 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Гроші — не старт, а інструмент • Фінансова грамотність • 9 клас</title>
+    <!-- Підключення Tailwind CSS, іконок Font Awesome та шрифтів Inter / Roboto Mono (за зразком) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Чітке згладжування шрифтів для максимальної якості читання на екранах та проєкторах */
+        html {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+        }
+
+        /* Палітра курсу: фінансовий смарагд, бірюза та монетне золото */
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #ecfdf5 0%, #f0fdfa 45%, #fefce8 100%);
+            color: #0f172a;
+        }
+
+        .font-mono {
+            font-family: 'Roboto Mono', monospace;
+        }
+
+        .border-3 {
+            border-width: 3px;
+        }
+
+        /* Фіксовані в px розміри верхньої та нижньої панелей (як у index (2)) */
+        #app-header {
+            padding: 8px 20px;
+            gap: 8px;
+            font-size: 16px;
+            background: linear-gradient(90deg, #064e3b 0%, #0f766e 60%, #0f2922 100%);
+        }
+        #app-header .hdr-logo { width: 42px; height: 42px; border-radius: 10px; }
+        #app-header .hdr-logo svg { width: 32px; height: 32px; }
+        #app-header .hdr-title { font-size: 20px; line-height: 1.2; }
+        #app-header .hdr-student { font-size: 13px; }
+        #app-header .hdr-pill { font-size: 14px; padding: 4px 12px; border-radius: 10px; }
+        #app-header .hdr-ctrl { font-size: 14px; padding: 4px 8px; border-radius: 8px; }
+        #app-header .hdr-progress { height: 7px; margin-top: 2px; }
+
+        /* Сцена слайда з фіксованими полями для максимального корисного простору */
+        #slide-viewport {
+            padding: 12px 24px;
+            overflow: hidden;
+        }
+
+        /* Нижня панель керування (як у index (2)) */
+        #lesson-footer {
+            padding: 10px 24px;
+            gap: 12px;
+            font-size: 16px;
+            background: #ffffff;
+        }
+        #footer-hint {
+            font-size: 16px;
+        }
+        #next-btn {
+            font-size: 20px;
+            padding: 10px 30px;
+            border-radius: 14px;
+            gap: 10px;
+        }
+
+        @media (max-width: 640px) {
+            #app-header { padding: 6px 12px; }
+            #app-header .hdr-title { font-size: 15px; }
+            #app-header .hdr-pill { font-size: 12px; padding: 3px 8px; }
+            #slide-viewport { padding: 8px 10px; }
+            #lesson-footer { padding: 8px 14px; }
+            #footer-hint { font-size: 13px; }
+            #next-btn { font-size: 16px; padding: 8px 20px; }
+        }
+
+        /* Головна картка слайда */
+        .slide-card {
+            background: #ffffff;
+            border: 3px solid #5eead4;
+            box-shadow: 0 18px 36px -12px rgba(6, 78, 59, 0.16);
+            animation: slideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(26px); }
+            to   { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Акцентні вікна цитат та висновків */
+        .quote-window {
+            background: #ffffff;
+            border: 2px solid #0f766e;
+            box-shadow: 4px 4px 0px #fde68a;
+        }
+
+        .accent-bubble {
+            background: #fffbeb;
+            border: 3px solid #d97706;
+        }
+
+        /* Кнопки відповідей та навігації (не анімуємо font-size/padding, щоб автомасштаб рахував розмір миттєво, як у index (2)) */
+        .btn-interactive {
+            transition: transform 0.18s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
+        }
+        .btn-interactive:hover:not(:disabled) {
+            transform: translateY(-2px);
+        }
+        .btn-interactive:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        /* Плавне гойдання човників на слайді «Море можливостей» */
+        @keyframes boatFloat {
+            0%, 100% { transform: translateY(0px); }
+            50%      { transform: translateY(-4px); }
+        }
+        .boat-anim {
+            animation: boatFloat 3.4s infinite ease-in-out;
+        }
+        .boat-anim-delay-1 { animation-delay: 0.4s; }
+        .boat-anim-delay-2 { animation-delay: 0.9s; }
+        .boat-anim-delay-3 { animation-delay: 1.4s; }
+        .boat-anim-delay-4 { animation-delay: 1.9s; }
+        .boat-anim-delay-5 { animation-delay: 2.4s; }
+
+        /* Плавна пульсація ідеї / ракети */
+        @keyframes ideaPulse {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 3px rgba(245, 158, 11, 0.4)); }
+            50%      { transform: scale(1.05); filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.85)); }
+        }
+        .idea-glow {
+            transform-origin: center;
+            animation: ideaPulse 2.8s infinite ease-in-out;
+        }
+
+        /* Запобігання виходу SVG за контейнер */
+        svg {
+            max-width: 100%;
+        }
+
+        /* Акуратний скролбар (як у index (2)) */
+        ::-webkit-scrollbar { width: 10px; height: 10px; }
+        ::-webkit-scrollbar-track { background: #e2e8f0; border-radius: 6px; }
+        ::-webkit-scrollbar-thumb { background: #0d9488; border-radius: 6px; }
+    </style>
+</head>
+<body class="w-screen h-screen flex flex-col overflow-hidden">
+
+    <!-- ===================================================================== -->
+    <!-- ВЕРХНЯ ПАНЕЛЬ СТАТУСУ, БАЛІВ ТА ПРОГРЕСУ                              -->
+    <!-- ===================================================================== -->
+    <header id="app-header" class="border-b-4 border-amber-400 flex flex-wrap items-center justify-between shrink-0 shadow-sm z-20">
+        <div class="flex items-center" style="gap: 12px;">
+            <!-- Векторний логотип: Компас і монета розвитку -->
+            <div class="hdr-logo hidden sm:flex items-center justify-center bg-teal-950 border-2 border-amber-400 shrink-0">
+                <svg viewBox="0 0 64 64" aria-label="Підприємництво і фінансова грамотність 9 клас">
+                    <circle cx="32" cy="32" r="24" fill="#065f46" stroke="#fbbf24" stroke-width="3.5"/>
+                    <circle cx="32" cy="32" r="18" fill="none" stroke="#99f6e4" stroke-width="1.5" stroke-dasharray="3 2"/>
+                    <!-- Стрілка компаса -->
+                    <polygon points="32,12 38,32 32,29 26,32" fill="#fde047"/>
+                    <polygon points="32,52 38,32 32,35 26,32" fill="#fb923c"/>
+                    <circle cx="32" cy="32" r="3.5" fill="#ffffff"/>
+                </svg>
+            </div>
+            <div>
+                <div class="flex items-center" style="gap: 8px;">
+                    <h1 class="hdr-title font-black text-white">
+                        Гроші — не старт, а інструмент
+                    </h1>
+                </div>
+                <p id="header-student-name" class="hdr-student font-bold text-amber-300 hidden"></p>
+            </div>
+        </div>
+
+        <!-- Індикатори номера слайда, рахунку та повноекранного режиму -->
+        <div class="flex items-center" style="gap: 10px;">
+            <span id="slide-counter" class="hdr-pill bg-teal-950/90 border-2 border-teal-400 text-teal-100 font-black">
+                Слайд 1 / 23
+            </span>
+            <span id="score-pill" class="hdr-pill bg-amber-300 border-2 border-amber-500 text-slate-950 font-black">
+                <i class="fa-solid fa-coins text-amber-800" style="margin-right: 4px;"></i><span id="score-val">0</span> / 12
+            </span>
+            <button onclick="toggleFullscreen()" class="hdr-ctrl hidden md:flex text-amber-200 hover:text-white bg-teal-950/90 hover:bg-teal-800 transition border-2 border-amber-400/70" style="padding: 7px 10px;" title="На весь екран">
+                <i class="fas fa-expand"></i>
+            </button>
+        </div>
+
+        <!-- Шкала прогресу уроку -->
+        <div class="hdr-progress w-full bg-teal-950 rounded-full overflow-hidden">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-amber-400 via-yellow-300 to-teal-300 transition-all duration-300" style="width: 4%;"></div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- ОСНОВНА СЦЕНА ОДНОГО ПОТОЧНОГО СЛАЙДА (ЯК У index (2))                -->
+    <!-- ===================================================================== -->
+    <main id="slide-viewport" class="slide-stage flex-grow flex items-center justify-center">
+        <div id="slide-container" class="w-full max-w-[1680px]">
+            <!-- Вміст поточного слайда генерується динамічно через JavaScript -->
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- НИЖНЯ ПАНЕЛЬ НАВІГАЦІЇ                                                -->
+    <!-- ===================================================================== -->
+    <footer id="lesson-footer" class="border-t-2 border-teal-200 flex items-center justify-between shrink-0 z-20">
+        <div id="footer-hint" class="font-bold text-slate-600 flex items-center" style="gap: 8px;"></div>
+
+        <button id="next-btn" onclick="goNextSlide()" class="btn-interactive bg-teal-700 hover:bg-teal-800 disabled:bg-slate-300 disabled:text-slate-500 disabled:cursor-not-allowed text-white font-black shadow-md flex items-center shrink-0">
+            <span id="next-btn-label">Розпочати урок</span>
+            <i class="fa-solid fa-arrow-right"></i>
+        </button>
+    </footer>
+
+    <script>
+        /* =========================================================================
+           1. ГЛОБАЛЬНИЙ СТАН ІНТЕРАКТИВНОГО УРОКУ
+           ========================================================================= */
+        const state = {
+            currentSlide: 0,
+            firstName: '',
+            lastName: '',
+            score: 0,
+            maxScore: 12,
+            answeredSlides: {}, // { slideIndex: { isCorrect, topicLabel } }
+            reflectionChoice: '' // Зберігає обрану позначку рефлексії на фінальному слайді
+        };
+
+        /* Дані для інтерактивного слайда «Море можливостей» (6 джерел стартового капіталу) */
+        const capitalSources = [
+            {
+                id: 'own',
+                shortTitle: '1. Власні кошти',
+                title: '1. Власні або сімейні заощадження',
+                desc: 'Накопичення родини або кошти від продажу непотрібного майна. Дозволяють стартувати повністю без боргів і залежності від кредиторів.',
+                pros: 'Без відсотків, повна свобода рішень та відсутність тиску кредиторів.',
+                risks: 'Ресурс зазвичай обмежений; у разі невдачі втрачаєш власні заощадження.',
+                accessPct: 82,
+                riskPct: 28,
+                color: '#0d9488'
+            },
+            {
+                id: 'friends',
+                shortTitle: '2. Позики «своїх»',
+                title: '2. Позики друзів або членів родини',
+                desc: 'Працюють за високої довіри та чітких домовленостей. Навіть позичаючи у близьких, важливо все зафіксувати письмово (суму, строк, умови повернення).',
+                pros: 'Часто без високих відсотків, швидке оформлення та гнучкі умови.',
+                risks: 'Можна зіпсувати стосунки через затримку боргу або наштовхнутися на заздрощі.',
+                accessPct: 68,
+                riskPct: 48,
+                color: '#f59e0b'
+            },
+            {
+                id: 'partners',
+                shortTitle: '3. Партнерство',
+                title: '3. Партнерство або інвестиції',
+                desc: 'Можна об’єднатися з партнером чи залучити інвестора, який вкладе кошти в бізнес в обмін на частку прибутку.',
+                pros: 'Більший бюджет, спільний досвід, розподіл обов’язків і менше боргів.',
+                risks: 'Потрібен чіткий бізнес-план і доказ вигоди; доведеться ділити прибуток і контроль.',
+                accessPct: 42,
+                riskPct: 55,
+                color: '#0284c7'
+            },
+            {
+                id: 'bank',
+                shortTitle: '4. Кредит у банку',
+                title: '4. Кредити й позики від банків',
+                desc: 'Доступні підприємцям із кредитною історією, заставою або поручителем. Найкраще підходять для бізнесу зі стабільним і прогнозованим доходом.',
+                pros: 'Можна отримати велику суму одразу й залишатися єдиним власником бізнесу.',
+                risks: 'Обов’язкові витрати на відсотки та комісії; ризик втрати заставленого майна.',
+                accessPct: 35,
+                riskPct: 86,
+                color: '#dc2626'
+            },
+            {
+                id: 'state',
+                shortTitle: '5. Держпрограми',
+                title: '5. Державні програми підтримки та гранти',
+                desc: 'Державні й міжнародні гранти (наприклад, на розвиток малого бізнесу), які часто не потребують повернення за умови виконання бізнес-плану та створення робочих місць.',
+                pros: 'Безповоротне або пільгове фінансування для запуску чи розширення справи.',
+                risks: 'Високий конкурс, складна звітність і цільове використання кожної гривні.',
+                accessPct: 48,
+                riskPct: 32,
+                color: '#16a34a'
+            },
+            {
+                id: 'crowd',
+                shortTitle: '6. Краудфандинг',
+                title: '6. Краудфандинг (народне фінансування)',
+                desc: 'Платформи, де багато людей добровільно підтримують цікаву ідею невеликими внесками в обмін на бонуси або майбутній готовий продукт.',
+                pros: 'Дозволяє перевірити попит до виробництва та відразу зібрати спільноту фанатів.',
+                risks: 'Потрібна сильна презентація ідеї, відео та публічний маркетинг; не завжди вдається зібрати суму.',
+                accessPct: 60,
+                riskPct: 38,
+                color: '#7c3aed'
+            }
+        ];
+
+        /* Дані для 5 прикладів стартових наборів */
+        const starterSets = [
+            { title: 'Швейна справа', items: 'швейна машинка, нитки, тканина', bg: '#fef2f2', border: '#fca5a5', iconColor: '#be123c' },
+            { title: 'Розпис і декор', items: 'фарби, пензлі, паковання', bg: '#fffbeb', border: '#fcd34d', iconColor: '#b45309' },
+            { title: 'Кераміка', items: 'гончарний круг, піч для випалу', bg: '#f5f3ff', border: '#c4b5fd', iconColor: '#6d28d9' },
+            { title: 'Свічкарня', items: 'форми для свічок і віск', bg: '#ecfdf5', border: '#6ee7b7', iconColor: '#047857' },
+            { title: 'Робоче місце', items: 'стіл, освітлення, матеріали', bg: '#f0fdfa', border: '#5eead4', iconColor: '#0f766e' }
+        ];
+
+        /* =========================================================================
+           2. ДОПОМІЖНІ SVG-МАЛЮНКИ
+           ========================================================================= */
+
+        /* Малюнки до 5 стартових наборів (Слайд 4) */
+        function getStarterMiniSvg(idx) {
+            const svgs = [
+                // 0: Швейна машинка
+                `<svg viewBox="0 0 64 56" class="w-12 h-10 shrink-0" aria-label="Швейна машинка">
+                    <rect x="8" y="42" width="48" height="8" rx="3" fill="#475569"/>
+                    <path d="M16 42 V16 H48 V28 H36 V32 H26 V42 Z" fill="#0f766e"/>
+                    <rect x="20" y="10" width="8" height="6" rx="1.5" fill="#f43f5e"/>
+                    <line x1="42" y1="28" x2="42" y2="39" stroke="#cbd5e1" stroke-width="2.5"/>
+                    <circle cx="16" cy="24" r="5" fill="#fbbf24"/>
+                </svg>`,
+                // 1: Фарби та пензлі
+                `<svg viewBox="0 0 64 56" class="w-12 h-10 shrink-0" aria-label="Фарби і пензлі">
+                    <ellipse cx="30" cy="30" rx="22" ry="17" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                    <circle cx="20" cy="24" r="4" fill="#ef4444"/>
+                    <circle cx="30" cy="19" r="4" fill="#3b82f6"/>
+                    <circle cx="41" cy="24" r="4" fill="#22c55e"/>
+                    <circle cx="22" cy="36" r="4" fill="#a855f7"/>
+                    <line x1="36" y1="44" x2="56" y2="10" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>
+                    <polygon points="56,10 60,4 52,7" fill="#0f766e"/>
+                </svg>`,
+                // 2: Гончарний круг і ваза
+                `<svg viewBox="0 0 64 56" class="w-12 h-10 shrink-0" aria-label="Гончарний круг і піч">
+                    <ellipse cx="32" cy="46" rx="22" ry="6" fill="#78350f"/>
+                    <ellipse cx="32" cy="42" rx="19" ry="4" fill="#d97706"/>
+                    <path d="M22 41 C18 30 24 23 26 15 H38 C40 23 46 30 42 41 Z" fill="#b45309"/>
+                    <ellipse cx="32" cy="15" rx="6" ry="2.5" fill="#78350f"/>
+                    <path d="M26 28 Q32 32 38 28" fill="none" stroke="#fde68a" stroke-width="2"/>
+                </svg>`,
+                // 3: Форма для свічки і віск
+                `<svg viewBox="0 0 64 56" class="w-12 h-10 shrink-0" aria-label="Свічки">
+                    <rect x="18" y="22" width="28" height="28" rx="4" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+                    <rect x="20" y="28" width="24" height="20" rx="2" fill="#f59e0b" opacity="0.55"/>
+                    <line x1="32" y1="16" x2="32" y2="23" stroke="#1e293b" stroke-width="2.5"/>
+                    <path d="M32 4 C27 11 27 17 32 18 C37 17 37 11 32 4 Z" fill="#f97316"/>
+                    <path d="M32 9 C30 13 30 15 32 16 C34 15 34 13 32 9 Z" fill="#fef08a"/>
+                </svg>`,
+                // 4: Стіл, лампа, матеріали
+                `<svg viewBox="0 0 64 56" class="w-12 h-10 shrink-0" aria-label="Робочий стіл і лампа">
+                    <rect x="8" y="34" width="48" height="6" rx="2" fill="#92400e"/>
+                    <rect x="12" y="40" width="5" height="12" fill="#78350f"/>
+                    <rect x="47" y="40" width="5" height="12" fill="#78350f"/>
+                    <path d="M18 34 L22 18 L30 18" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+                    <polygon points="27,18 35,12 37,22" fill="#0d9488"/>
+                    <circle cx="36" cy="21" r="3" fill="#fde047"/>
+                    <rect x="41" y="21" width="9" height="13" rx="1.5" fill="#10b981"/>
+                </svg>`
+            ];
+            return svgs[idx] || '';
+        }
+
+        /* =========================================================================
+           3. МАСИВ УСІХ 23 СЛАЙДІВ (ТЕОРІЯ + ГРАФІКИ + 12 ЗАВДАНЬ + ПІДСУМОК)
+           ========================================================================= */
+        const slides = [
+
+            /* ---------------- СЛАЙД 1: ТИТУЛЬНИЙ СЛАЙД + РЕЄСТРАЦІЯ ---------------- */
+            {
+                type: 'intro',
+                render: () => `
+                    <div class="slide-card rounded-3xl p-6 sm:p-10 md:p-12 flex flex-col gap-7">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                            <div class="lg:col-span-7 space-y-3 text-center">
+                                <h2 class="text-4xl sm:text-5xl md:text-6xl font-black text-slate-900 leading-tight">
+                                    Гроші — не старт,
+                                    <span class="block text-teal-700 text-2xl sm:text-3xl md:text-4xl mt-2">а інструмент!</span>
+                                </h2>
+                                <p class="text-lg sm:text-xl font-bold text-slate-600 leading-snug max-w-2xl mx-auto">
+                                    Досліджуй ресурси старту, ліцензування, дропшипінг, статутний капітал, кредити та лізинг. Опануй 12 завдань і перевір себе на точних графіках!
+                                </p>
+                            </div>
+
+                            <!-- Авторська векторна ілюстрація: Ракета, калькулятор, компас і паросток -->
+                            <div class="lg:col-span-5 flex justify-center">
+                                <svg viewBox="0 0 340 215" class="w-full max-w-[24rem] h-auto select-none" aria-label="Ілюстрація уроку Гроші — інструмент">
+                                    <defs>
+                                        <linearGradient id="heroGrad" x1="0" y1="0" x2="1" y2="1">
+                                            <stop offset="0%" stop-color="#ccfbf1"/>
+                                            <stop offset="100%" stop-color="#fef3c7"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <rect x="6" y="6" width="328" height="203" rx="24" fill="url(#heroGrad)" stroke="#0d9488" stroke-width="3"/>
+                                    <!-- Фон хмаринки/орбіти -->
+                                    <circle cx="170" cy="110" r="78" fill="#ffffff" opacity="0.55"/>
+                                    <!-- Стосик монет зліва -->
+                                    <g>
+                                        <ellipse cx="78" cy="168" rx="30" ry="8" fill="#d97706"/>
+                                        <rect x="48" y="156" width="60" height="12" fill="#f59e0b"/>
+                                        <ellipse cx="78" cy="156" rx="30" ry="8" fill="#fde047" stroke="#d97706" stroke-width="1.5"/>
+                                        <rect x="48" y="142" width="60" height="12" fill="#f59e0b"/>
+                                        <ellipse cx="78" cy="142" rx="30" ry="8" fill="#fef08a" stroke="#d97706" stroke-width="1.5"/>
+                                        <rect x="48" y="128" width="60" height="12" fill="#f59e0b"/>
+                                        <ellipse cx="78" cy="128" rx="30" ry="8" fill="#fef08a" stroke="#d97706" stroke-width="1.5"/>
+                                        <text x="78" y="133" text-anchor="middle" font-size="14" font-weight="900" fill="#92400e">₴</text>
+                                    </g>
+                                    <!-- Ракета «Старт бізнесу» -->
+                                    <g class="idea-glow">
+                                        <!-- Полум'я малюється під корпусом для плавного з'єднання -->
+                                        <path d="M156 131 Q170 176 184 131 Z" fill="#f97316"/>
+                                        <path d="M162 131 Q170 160 178 131 Z" fill="#fde047"/>
+                                        <path d="M170 28 C192 52 198 92 198 134 H142 C142 92 148 52 170 28 Z" fill="#0f766e" stroke="#064e3b" stroke-width="2.5"/>
+                                        <path d="M142 110 L122 142 L144 134 Z" fill="#f43f5e"/>
+                                        <path d="M198 110 L218 142 L196 134 Z" fill="#f43f5e"/>
+                                        <circle cx="170" cy="86" r="16" fill="#fef08a" stroke="#d97706" stroke-width="3"/>
+                                        <text x="170" y="92" text-anchor="middle" font-size="17" font-weight="900" fill="#065f46">₴</text>
+                                    </g>
+                                    <!-- Компас та ключ справа -->
+                                    <g>
+                                        <circle cx="268" cy="148" r="32" fill="#ffffff" stroke="#d97706" stroke-width="4"/>
+                                        <circle cx="268" cy="148" r="24" fill="none" stroke="#99f6e4" stroke-width="2" stroke-dasharray="3 2"/>
+                                        <polygon points="268,124 275,148 268,144 261,148" fill="#ea580c"/>
+                                        <polygon points="268,172 275,148 268,152 261,148" fill="#0d9488"/>
+                                        <circle cx="268" cy="148" r="3.5" fill="#0f172a"/>
+                                    </g>
+                                    <!-- Підписи -->
+                                    <rect x="34" y="182" width="88" height="20" rx="10" fill="#065f46"/>
+                                    <text x="78" y="196" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fde047">ІНСТРУМЕНТ</text>
+                                    <rect x="224" y="182" width="88" height="20" rx="10" fill="#b45309"/>
+                                    <text x="268" y="196" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">ОРІЄНТИР</text>
+                                    <!-- Зірочки / графік вгорі справа -->
+                                    <polyline points="236,68 258,52 274,60 302,34" fill="none" stroke="#047857" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <polygon points="305,31 295,33 302,41" fill="#047857"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Форма введення імені та прізвища учня (без зразків-плейсхолдерів) -->
+                        <div class="bg-teal-50 border-3 border-teal-600 rounded-3xl p-5 sm:p-7 space-y-4">
+                            <h3 class="text-2xl sm:text-3xl font-black text-teal-950 flex items-center gap-3">
+                                <i class="fa-solid fa-user-graduate text-amber-600"></i>
+                                Введи своє ім’я та прізвище перед початком:
+                            </h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="inp-firstname" class="block text-lg sm:text-xl font-extrabold text-slate-800 mb-1.5">Ім’я:</label>
+                                    <input id="inp-firstname" type="text" value="${escapeHtml(state.firstName)}"
+                                           oninput="handleNameInput()" onkeydown="if(event.key==='Enter') goNextSlide()"
+                                           class="w-full text-xl sm:text-2xl font-bold px-5 py-3.5 rounded-2xl border-2 border-teal-600 bg-white focus:border-amber-500 focus:ring-4 focus:ring-amber-200 outline-none transition">
+                                </div>
+                                <div>
+                                    <label for="inp-lastname" class="block text-lg sm:text-xl font-extrabold text-slate-800 mb-1.5">Прізвище:</label>
+                                    <input id="inp-lastname" type="text" value="${escapeHtml(state.lastName)}"
+                                           oninput="handleNameInput()" onkeydown="if(event.key==='Enter') goNextSlide()"
+                                           class="w-full text-xl sm:text-2xl font-bold px-5 py-3.5 rounded-2xl border-2 border-teal-600 bg-white focus:border-amber-500 focus:ring-4 focus:ring-amber-200 outline-none transition">
+                                </div>
+                            </div>
+                            <div id="intro-error" class="hidden bg-rose-100 border-2 border-rose-400 text-rose-900 font-bold text-lg px-4 py-2.5 rounded-xl">
+                                <i class="fa-solid fa-triangle-exclamation mr-2"></i>Будь ласка, введи і своє ім’я, і прізвище, щоб розпочати урок!
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+
+            /* ---------------- СЛАЙД 2: ПРОБЛЕМНІ ПИТАННЯ, ОРІЄНТИРИ ТА ОПРА ВІНФРІ ---------------- */
+            {
+                type: 'theory',
+                render: () => `
+                    <div class="slide-card rounded-3xl p-5 sm:p-8 space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-teal-100 pb-3">
+                            <h2 class="text-2xl sm:text-4xl font-black text-teal-900 flex items-center gap-3">
+                                <i class="fa-solid fa-compass text-amber-500"></i>
+                                Орієнтири уроку • Міркуємо та аналізуємо
+                            </h2>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+                            <!-- Проблемні питання + орієнтири -->
+                            <div class="lg:col-span-6 flex flex-col gap-4">
+                                <div class="bg-teal-50 border-2 border-teal-400 rounded-2xl p-4 sm:p-5 flex-1 flex flex-col justify-center">
+                                    <h3 class="text-lg sm:text-xl font-black text-teal-950 mb-2 flex items-center gap-2">
+                                        <i class="fa-solid fa-circle-question text-teal-600"></i>Проблемні питання уроку:
+                                    </h3>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-base font-bold text-slate-800">
+                                        <div class="bg-white border border-teal-200 rounded-xl px-3 py-2 flex items-center">• Навіщо бізнесу стартовий капітал?</div>
+                                        <div class="bg-white border border-teal-200 rounded-xl px-3 py-2 flex items-center">• Як знайти ресурси для старту?</div>
+                                        <div class="bg-white border border-teal-200 rounded-xl px-3 py-2 flex items-center">• Що таке лізинг обладнання?</div>
+                                        <div class="bg-white border border-teal-200 rounded-xl px-3 py-2 flex items-center">• Коли лізинг потрібен підприємцям?</div>
+                                    </div>
+                                </div>
+                                <div class="bg-amber-50 border-2 border-amber-400 rounded-2xl p-4 sm:p-5 flex-1 flex flex-col justify-center">
+                                    <h3 class="text-lg sm:text-xl font-black text-amber-950 mb-2 flex items-center gap-2">
+                                        <i class="fa-solid fa-bullseye text-amber-600"></i>Пізнавальні орієнтири:
+                                    </h3>
+                                    <ul class="space-y-1.5 text-base font-bold text-slate-800">
+                                        <li><strong>1.</strong> Дізнаєшся, який бізнес неможливо почати без стартового капіталу.</li>
+                                        <li><strong>2.</strong> Дослідиш, що саме потрібно для запуску справи та її зростання.</li>
+                                        <li><strong>3.</strong> Зрозумієш, де знайти стартовий капітал і як працює лізинг.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Цитата Опри Гейл Вінфрі + Векторний портрет -->
+                            <div class="lg:col-span-6 quote-window rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3">
+                                <div class="flex items-center gap-3.5">
+                                    <svg viewBox="0 0 80 80" class="w-16 h-16 shrink-0" aria-label="Стилізований портрет">
+                                        <defs>
+                                            <clipPath id="oprahClip">
+                                                <circle cx="40" cy="40" r="36.5"/>
+                                            </clipPath>
+                                        </defs>
+                                        <circle cx="40" cy="40" r="38" fill="#fef3c7" stroke="#0f766e" stroke-width="3"/>
+                                        <g clip-path="url(#oprahClip)">
+                                            <!-- Зачіска -->
+                                            <circle cx="40" cy="33" r="22" fill="#3b1d14"/>
+                                            <circle cx="24" cy="44" r="10" fill="#3b1d14"/>
+                                            <circle cx="56" cy="44" r="10" fill="#3b1d14"/>
+                                            <!-- Шия та плечі -->
+                                            <rect x="34" y="51" width="12" height="13" rx="4" fill="#b47535"/>
+                                            <path d="M14 80 C16 61 28 57 40 57 C52 57 64 61 66 80 Z" fill="#0f766e"/>
+                                            <!-- Обличчя -->
+                                            <ellipse cx="40" cy="39" rx="14" ry="15.5" fill="#c68642"/>
+                                            <!-- Очі та усмішка -->
+                                            <circle cx="35" cy="36.5" r="2" fill="#1e293b"/>
+                                            <circle cx="45" cy="36.5" r="2" fill="#1e293b"/>
+                                            <path d="M33 45 Q40 52 47 45" fill="#ffffff" stroke="#7c2d12" stroke-width="1.5"/>
+                                        </g>
+                                        <circle cx="40" cy="40" r="38" fill="none" stroke="#0f766e" stroke-width="3"/>
+                                    </svg>
+                                    <div>
+                                        <div class="text-xl sm:text-2xl font-black text-slate-900">Опра Гейл Вінфрі</div>
+                                        <div class="text-sm sm:text-base font-bold text-teal-700">Телеведуча, підприємиця, продюсерка, філантропка</div>
+                                    </div>
+                                </div>
+                                <blockquote class="text-base sm:text-xl font-bold italic text-slate-800 bg-teal-50/90 border-l-4 border-teal-600 p-3.5 rounded-r-xl leading-snug">
+                                    «Причина, чому я змогла досягти такого фінансового успіху, полягає в тому, що я ніколи, жодної хвилини не зосереджувалася на грошах».
+                                </blockquote>
+                                <!-- Міні-ланцюжок успіху -->
+                                <div class="flex flex-wrap items-center justify-center gap-2 text-sm sm:text-base font-black">
+                                    <span class="bg-amber-200 text-amber-950 px-3 py-1 rounded-xl">Якість і користь</span>
+                                    <i class="fa-solid fa-arrow-right text-teal-700"></i>
+                                    <span class="bg-teal-200 text-teal-950 px-3 py-1 rounded-xl">Довіра людей</span>
+                                    <i class="fa-solid fa-arrow-right text-teal-700"></i>
+                                    <span class="bg-emerald-700 text-amber-300 px-3 py-1 rounded-xl">Фінансовий успіх</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accent-bubble rounded-2xl p-3.5 text-center text-lg sm:text-xl font-black text-slate-900">
+                            <i class="fa-solid fa-suitcase-rolling text-teal-700 mr-2"></i>
+                            Стартап починається не з мільйонів, а з «рюкзака ресурсів»: знань, навичок, ідей та критичного мислення!
+                        </div>
+                    </div>
+                `
+            },
+
+            /* ---------------- СЛАЙД 3: ЗАВДАННЯ 1/12 (ЦИТАТА ОПРИ ВІНФРІ) ---------------- */
+            {
+                type: 'choice',
+                taskNum: 1,
+                topicLabel: 'Філософія успіху (цитата Опри Вінфрі)',
+                question: 'Опра Вінфрі стверджує, що досягла фінансового успіху, бо «ніколи не зосереджувалася на грошах». На чому ж насамперед варто зосереджуватися підприємцю, щоб справа приносила прибуток?',
+                options: [
+                    'На реальній користі для людей, якості продукту/ідеї, довірі аудиторії та розв’язанні потреб клієнтів',
+                    'На тому, щоб якомога швидше витратити чужі кошти на рекламу, не маючи готового товару',
+                    'На очікуванні ідеальних умов і великого спадку, відкладаючи будь-які дії на потім',
+                    'На завищенні цін на неякісні товари, сподіваючись, що покупці не помітять різниці'
+                ],
+                correct: 0,
+                explanation: 'Гроші є наслідком цінності, яку ти створюєш. Коли підприємець зосереджується на якості продукту, репутації та реальній користі для клієнтів, довіра аудиторії природно перетворюється на стабільний прибуток.'
+            },
+
+            /* ---------------- СЛАЙД 4: ТЕОРІЯ + ТОЧНИЙ ГРАФІК ВИТРАТ ВИРОБНИЦТВА ---------------- */
+            {
+                type: 'theory',
+                render: () => `
+                    <div class="slide-card rounded-3xl p-5 sm:p-8 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h2 class="text-2xl sm:text-4xl font-black text-teal-900 flex items-center gap-3">
+                                <i class="fa-solid fa-industry text-amber-500"></i>
+                                Навіщо бізнесу стартовий капітал?
+                            </h2>
+                            <span class="bg-teal-100 text-teal-950 border border-teal-400 font-black text-base sm:text-lg px-4 py-1 rounded-full">
+                                Формула ресурсів
+                            </span>
+                        </div>
+
+                        <!-- Верхня формула виробництва -->
+                        <div class="bg-teal-50 border-2 border-teal-400 rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-center gap-2 text-base sm:text-xl font-black text-teal-950">
+                            <span class="text-slate-700">Виробництво потребує:</span>
+                            <span class="bg-white border-2 border-teal-500 rounded-xl px-3 py-1">⚙️ Обладнання</span>
+                            <span class="text-amber-600 text-2xl">+</span>
+                            <span class="bg-white border-2 border-teal-500 rounded-xl px-3 py-1">🏢 Приміщення</span>
+                            <span class="text-amber-600 text-2xl">+</span>
+                            <span class="bg-white border-2 border-teal-500 rounded-xl px-3 py-1">🛠️ Інструменти й матеріали</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                            <!-- 5 ілюстрованих прикладів -->
+                            <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                ${starterSets.map((s, idx) => `
+                                    <div class="rounded-2xl border-2 p-3 flex items-center gap-2.5 ${idx === 4 ? 'sm:col-span-2' : ''}" style="background:${s.bg}; border-color:${s.border};">
+                                        ${getStarterMiniSvg(idx)}
+                                        <div class="leading-tight">
+                                            <div class="text-sm sm:text-base font-black" style="color:${s.iconColor};">${s.title}</div>
+                                            <div class="text-xs sm:text-sm font-bold text-slate-700">${s.items}</div>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                                <div class="sm:col-span-2 bg-amber-50 border-2 border-amber-400 rounded-xl px-3.5 py-2.5 text-sm sm:text-base font-bold text-slate-800">
+                                    <i class="fa-solid fa-lightbulb text-amber-500 mr-1.5"></i>
+                                    <strong>Послуги та цифрові продукти</strong> часто стартують із наявним ноутбуком, інтернетом і власними навичками.
+                                </div>
+                            </div>
+
+                            <!-- Точний пропорційний стовпчиковий графік (SVG) -->
+                            <div class="lg:col-span-6 bg-slate-50 border-2 border-teal-500 rounded-2xl p-3.5 flex flex-col justify-between">
+                                <div class="text-sm sm:text-base font-black text-teal-950 text-center">
+                                    Орієнтовне порівняння стартових витрат (лінійна шкала, тис. грн)
+                                </div>
+                                <svg viewBox="0 0 540 220" class="w-full h-auto my-auto" aria-label="Стовпчиковий графік стартових витрат">
+                                    <!-- Горизонтальна сітка: y = 180 - (val/450)*150 -->
+                                    <line x1="56" y1="30" x2="520" y2="30" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+                                    <text x="50" y="34" text-anchor="end" font-size="11.5" font-weight="800" fill="#475569">450</text>
+                                    <line x1="56" y1="80" x2="520" y2="80" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+                                    <text x="50" y="84" text-anchor="end" font-size="11.5" font-weight="800" fill="#475569">300</text>
+                                    <line x1="56" y1="130" x2="520" y2="130" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+                                    <text x="50" y="134" text-anchor="end" font-size="11.5" font-weight="800" fill="#475569">150</text>
+                                    <!-- Осі -->
+                                    <line x1="56" y1="22" x2="56" y2="180" stroke="#0f172a" stroke-width="2"/>
+                                    <line x1="56" y1="180" x2="525" y2="180" stroke="#0f172a" stroke-width="2"/>
+                                    <text x="50" y="184" text-anchor="end" font-size="11.5" font-weight="800" fill="#475569">0</text>
+                                    <text x="16" y="105" transform="rotate(-90 16 105)" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">тис. грн</text>
+
+                                    <!-- Стовпчики (строго пропорційні до 450 тис. = 150px) -->
+                                    <!-- 1. Цифрові послуги: 5 тис -> h = 1.67px (показуємо чітку планку 3px) -->
+                                    <rect x="78" y="177" width="56" height="3" rx="1.5" fill="#10b981"/>
+                                    <text x="106" y="170" text-anchor="middle" font-size="12" font-weight="900" fill="#065f46">~5</text>
+                                    <text x="106" y="196" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">Цифрові</text>
+                                    <text x="106" y="210" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">послуги</text>
+
+                                    <!-- 2. Свічки: 15 тис -> h = 5px -->
+                                    <rect x="170" y="175" width="56" height="5" rx="2" fill="#0d9488"/>
+                                    <text x="198" y="168" text-anchor="middle" font-size="12" font-weight="900" fill="#0f766e">~15</text>
+                                    <text x="198" y="196" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">Свічкарня</text>
+                                    <text x="198" y="210" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">(хобі)</text>
+
+                                    <!-- 3. Швейне міні-ательє: 45 тис -> h = 15px -->
+                                    <rect x="262" y="165" width="56" height="15" rx="3" fill="#f59e0b"/>
+                                    <text x="290" y="158" text-anchor="middle" font-size="12" font-weight="900" fill="#b45309">~45</text>
+                                    <text x="290" y="196" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">Швейне</text>
+                                    <text x="290" y="210" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">міні-ательє</text>
+
+                                    <!-- 4. Керамічна майстерня: 150 тис -> h = 50px -->
+                                    <rect x="354" y="130" width="56" height="50" rx="4" fill="#ea580c"/>
+                                    <text x="382" y="123" text-anchor="middle" font-size="12" font-weight="900" fill="#c2410c">~150</text>
+                                    <text x="382" y="196" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">Кераміка</text>
+                                    <text x="382" y="210" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">(круг + піч)</text>
+
+                                    <!-- 5. Меблевий міні-цех: 450 тис -> h = 150px -->
+                                    <rect x="446" y="30" width="56" height="150" rx="5" fill="#be123c"/>
+                                    <text x="474" y="23" text-anchor="middle" font-size="12" font-weight="900" fill="#9f1239">450+</text>
+                                    <text x="474" y="196" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">Міні-цех</text>
+                                    <text x="474" y="210" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">(обладнання)</text>
+                                </svg>
+                                <div class="text-xs font-bold text-slate-500 text-center">
+                                    * Ілюстративна оцінка масштабу стартових вкладень для порівняння сфер діяльності.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+
+            /* ---------------- СЛАЙД 5: ЗАВДАННЯ 2/12 (ВИРОБНИЦТВО) ---------------- */
+            {
+                type: 'choice',
+                taskNum: 2,
+                topicLabel: 'Різний бізнес — різні стартові витрати (швейне і меблеве виробництво)',
+                question: 'Проаналізуй сучасну швейну фабрику або підприємство з виробництва меблів. Чому розгорнути такий бізнес НЕМОЖЛИВО лише зі старенькими інструментами дідуся без жодних вкладень?',
+                options: [
+                    'Матеріальне виробництво в конкурентних масштабах потребує промислового обладнання, приміщення, сировини та забезпечення безпеки й стабільної якості продукції',
+                    'Закон повністю забороняє використовувати будь-які меблі чи одяг українського виробництва',
+                    'Сучасне виробництво меблів взагалі не потребує ні приміщення, ні верстатів, лише сторінку в соцмережах',
+                    'Тому що покупцям неважлива якість швів, матеріалів і зовнішній вигляд виробу'
+                ],
+                correct: 0,
+                explanation: 'Щоб виробляти конкурентоспроможну продукцію для українського ринку (як швейна фабрика чи меблевий цех), потрібні спеціалізовані верстати, приміщення, матеріали й витратні ресурси — тому без стартових інвестицій такий бізнес не запустити.'
+            },
+
+            /* ---------------- СЛАЙД 6: ТЕОРІЯ — ЛІЦЕНЗУВАННЯ ТА НАЯВНІСТЬ ТОВАРУ ---------------- */
+            {
+                type: 'theory',
+                render: () => `
+                    <div class="slide-card rounded-3xl p-5 sm:p-8 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h2 class="text-2xl sm:text-4xl font-black text-teal-900 flex items-center gap-3">
+                                <i class="fa-solid fa-certificate text-amber-500"></i>
+                                Особливі товари — особливі умови: ліцензування
+                            </h2>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                            <!-- Визначення + SVG сертифікат -->
+                            <div class="lg:col-span-5 bg-teal-50 border-2 border-teal-500 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3">
+                                <div class="flex items-center gap-3">
+                                    <svg viewBox="0 0 80 92" class="w-16 h-20 shrink-0" aria-label="Ліцензія">
+                                        <rect x="8" y="6" width="64" height="80" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="3.5"/>
+                                        <rect x="18" y="16" width="44" height="8" rx="3" fill="#0d9488"/>
+                                        <line x1="18" y1="33" x2="62" y2="33" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+                                        <line x1="18" y1="43" x2="54" y2="43" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+                                        <path d="M22 57 L30 65 L44 51" fill="none" stroke="#16a34a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <polygon points="52,73 49,85 56,81 63,85 60,73" fill="#f59e0b"/>
+                                        <circle cx="56" cy="64" r="10" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>
+                                    </svg>
+                                    <div>
+                                        <div class="text-xl sm:text-2xl font-black text-teal-950">Ліцензування</div>
+                                        <div class="text-sm sm:text-base font-bold text-slate-700 leading-snug">
+                                            надання державою права на певну діяльність і контроль за дотриманням вимог.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="bg-white border border-teal-300 rounded-xl p-3 text-sm sm:text-base font-bold text-slate-800 space-y-1.5">
+                                    <div><i class="fa-solid fa-shield-heart text-emerald-600 mr-1.5"></i>Захищає <strong>здоров’я, безпеку та довкілля</strong>.</div>
+                                    <div><i class="fa-solid fa-ban text-rose-600 mr-1.5"></i>Працювати без обов’язкової ліцензії — <strong>незаконно</strong>!</div>
+                                </div>
+                            </div>
+
+                            <!-- 9 прикладів видів діяльності -->
+                            <div class="lg:col-span-7 bg-amber-50/70 border-2 border-amber-400 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3">
+                                <h3 class="text-lg sm:text-xl font-black text-amber-950">
+                                    Види діяльності, що потребують ліцензії:
+                                </h3>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 flex-1 text-xs sm:text-sm font-extrabold text-slate-800">
+                                    <div class="bg-white border border-amber-300 rounded-xl p-2.5 flex items-center">💊 Виробництво ліків</div>
+                                    <div class="bg-white border border-amber-300 rounded-xl p-2.5 flex items-center">🍷 Алкогольні напої</div>
+                                    <div class="bg-white border border-amber-300 rounded-xl p-2.5 flex items-center">⚡ Електроенергетика</div>
+                                    <div class="bg-white border border-amber-300 rounded-xl p-2.5 flex items-center">💥 Вибухові матеріали</div>
+                                    <div class="bg-white border border-amber-300 rounded-xl p-2.5 flex items-center">🩺 Медична практика</div>
+                                    <div class="bg-white border border-amber-300 rounded-xl p-2.5 flex items-center">🛡️ Охоронна діяльність</div>
+                                    <div class="bg-white border border-amber-300 rounded-xl p-2.5 flex items-center">✈️ Туроператори</div>
+                                    <div class="bg-white border border-amber-300 rounded-xl p-2.5 flex items-center">🎓 Освітня діяльність</div>
+                                    <div class="bg-white border border-amber-300 rounded-xl p-2.5 flex items-center">🚌 Пасажири й небезпечні вантажі</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Правило «Без товару нема чого продавати» -->
+                        <div class="accent-bubble rounded-2xl p-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-base sm:text-lg font-bold text-slate-900">
+                            <div>
+                                <strong class="text-amber-900"><i class="fa-solid fa-store-slash mr-1.5"></i>Без товару нема чого продавати!</strong>
+                                Покупці приходять до магазину за реальним асортиментом, а не лише за красивою ідеєю.
+                            </div>
+                            <span class="bg-white border border-amber-400 text-amber-950 font-black px-3 py-1 rounded-xl shrink-0">
+                                Знизити витрати: бартер, під реалізацію
+                            </span>
+                        </div>
+                    </div>
+                `
+            },
+
+            /* ---------------- СЛАЙД 7: ЗАВДАННЯ 3/12 (ІНТЕРАКТИВНИЙ КЛАСИФІКАТОР ЛІЦЕНЗУВАННЯ) ---------------- */
+            {
+                type: 'classify',
+                taskNum: 3,
+                topicLabel: 'Види діяльності, що потребують державної ліцензії',
+                prompt: 'Розподіли 6 видів підприємницької діяльності: які з них ОБОВ’ЯЗКОВО потребують державної ліцензії, а які можна розпочати без неї?',
+                categories: [
+                    { value: 'yes', label: 'Потребує ліцензії' },
+                    { value: 'no', label: 'Без ліцензії' }
+                ],
+                items: [
+                    { text: 'Виробництво лікарських препаратів', correct: 'yes' },
+                    { text: 'Виготовлення аромасвічок ручної роботи вдома', correct: 'no' },
+                    { text: 'Приватна медична клініка (стоматологія)', correct: 'yes' },
+                    { text: 'Дизайн обкладинок і презентацій на замовлення', correct: 'no' },
+                    { text: 'Перевезення пасажирів і небезпечних вантажів', correct: 'yes' },
+                    { text: 'Вигул домашніх собак для сусідів', correct: 'no' }
+                ],
+                correctSummaryText: '1, 3, 5 — Потребує ліцензії; 2, 4, 6 — Без ліцензії',
+                explanation: 'Держава ліцензує сфери, від яких напряму залежать життя, здоров’я, безпека громадян і довкілля (ліки, медична практика, перевезення пасажирів/небезпечних вантажів). Творче хобі чи цифрові послуги не потребують державної ліцензії.'
+            },
+
+            /* ---------------- СЛАЙД 8: ТЕОРІЯ — ДРОПШИПІНГ («МАГАЗИН БЕЗ СКЛАДУ») ---------------- */
+            {
+                type: 'theory',
+                render: () => `
+                    <div class="slide-card rounded-3xl p-5 sm:p-8 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h2 class="text-2xl sm:text-4xl font-black text-teal-900 flex items-center gap-3">
+                                <i class="fa-solid fa-truck-fast text-amber-500"></i>
+                                «Магазин без складу»: як працює дропшипінг
+                            </h2>
+                        </div>
+
+                        <div class="bg-teal-50 border-2 border-teal-500 rounded-2xl px-4 py-3 text-base sm:text-lg font-bold text-slate-800">
+                            <strong class="text-teal-950">Дропшипінг (пряма поставка)</strong> — бізнес-модель, за якої підприємець продає товари, <strong>не маючи їх на складі</strong>: виступає посередником, приймає замовлення, а постачальник сам відправляє товар клієнту напряму.
+                        </div>
+
+                        <!-- Точна векторна схема дропшипінгу (5 кроків) -->
+                        <div class="bg-white border-2 border-slate-300 rounded-2xl p-3">
+                            <svg viewBox="0 0 760 155" class="w-full h-auto" aria-label="Схема роботи дропшипінгу">
+                                <!-- 1. Покупець -->
+                                <rect x="18" y="34" width="142" height="82" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+                                <text x="89" y="66" text-anchor="middle" font-size="24">🛍️</text>
+                                <text x="89" y="88" text-anchor="middle" font-size="14" font-weight="900" fill="#92400e">ПОКУПЕЦЬ</text>
+                                <text x="89" y="105" text-anchor="middle" font-size="11" font-weight="700" fill="#78350f">Платить роздрібну ціну</text>
+
+                                <!-- Стрілка 1→2 -->
+                                <line x1="164" y1="62" x2="294" y2="62" stroke="#0f766e" stroke-width="3"/>
+                                <polygon points="300,62 290,56 290,68" fill="#0f766e"/>
+                                <text x="232" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">1. Замовлення (1 000 ₴)</text>
+
+                                <!-- 2. Підприємець (Інтернет-магазин) -->
+                                <rect x="304" y="24" width="160" height="96" rx="16" fill="#ccfbf1" stroke="#0d9488" stroke-width="3"/>
+                                <text x="384" y="54" text-anchor="middle" font-size="24">💻</text>
+                                <text x="384" y="76" text-anchor="middle" font-size="13.5" font-weight="900" fill="#115e59">ПІДПРИЄМЕЦЬ</text>
+                                <text x="384" y="92" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">Без власного складу</text>
+                                <rect x="320" y="99" width="128" height="16" rx="8" fill="#059669"/>
+                                <text x="384" y="111" text-anchor="middle" font-size="10" font-weight="900" fill="#fef08a">Націнка: +300 ₴!</text>
+
+                                <!-- Стрілка 2→3 -->
+                                <line x1="468" y1="62" x2="594" y2="62" stroke="#0284c7" stroke-width="3"/>
+                                <polygon points="600,62 590,56 590,68" fill="#0284c7"/>
+                                <text x="534" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="#0284c7">2. Передача + 700 ₴</text>
+
+                                <!-- 3. Постачальник -->
+                                <rect x="604" y="34" width="138" height="82" rx="16" fill="#dbeafe" stroke="#0284c7" stroke-width="2.5"/>
+                                <text x="673" y="66" text-anchor="middle" font-size="24">🏭</text>
+                                <text x="673" y="88" text-anchor="middle" font-size="13.5" font-weight="900" fill="#075985">ПОСТАЧАЛЬНИК</text>
+                                <text x="673" y="105" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">Зберігає і пакує товар</text>
+
+                                <!-- Нижня дуга: Пряма доставка 3→1 -->
+                                <path d="M673 118 Q384 156 96 122" fill="none" stroke="#ea580c" stroke-width="3.2" stroke-dasharray="7 4"/>
+                                <polygon points="89,120 99,117 97,128" fill="#ea580c"/>
+                                <rect x="275" y="128" width="218" height="22" rx="11" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+                                <text x="384" y="143" text-anchor="middle" font-size="11.5" font-weight="900" fill="#9a3412">3. Пряма доставка товару клієнту 📦</text>
+                            </svg>
+                        </div>
+
+                        <!-- Нижній рядок: структура заробітку (точна смужка) + ризик -->
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
+                            <div class="md:col-span-6 bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-3.5 sm:p-4 space-y-2 flex flex-col justify-center">
+                                <div class="text-sm sm:text-base font-black text-emerald-950">Приклад формування заробітку (націнка = різниця цін):</div>
+                                <div class="flex w-full min-h-[2.5rem] rounded-xl overflow-hidden border-2 border-emerald-700 font-black text-xs sm:text-sm">
+                                    <div class="bg-sky-600 text-white flex items-center justify-center px-2 py-1 text-center leading-tight" style="width:70%;">Оптова ціна постачальника: 700 ₴ (70%)</div>
+                                    <div class="bg-amber-400 text-slate-950 flex items-center justify-center px-2 py-1 text-center leading-tight" style="width:30%;">+300 ₴ (30%)</div>
+                                </div>
+                            </div>
+                            <div class="md:col-span-6 bg-rose-50 border-2 border-rose-400 rounded-2xl p-3.5 sm:p-4 flex items-center gap-3 text-sm sm:text-base font-bold text-rose-950">
+                                <i class="fa-solid fa-triangle-exclamation text-2xl text-rose-600 shrink-0"></i>
+                                <span><strong>Головний ризик:</strong> підприємець залежить від постачальника (якість, наявність, строки), але з клієнтом спілкується й відповідає сам!</span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+
+            /* ---------------- СЛАЙД 9: ЗАВДАННЯ 4/12 (ДРОПШИПІНГ) ---------------- */
+            {
+                type: 'choice',
+                taskNum: 4,
+                topicLabel: 'Дропшипінг: принцип роботи, вигоди та ризики',
+                question: 'У чому полягає ключова перевага та головний ризик моделі дропшипінгу?',
+                options: [
+                    'Перевага — старт без витрат на склад і закупівлю товару; ризик — залежність від чесності, наявності товару та строків доставки постачальника при власній відповідальності перед клієнтом',
+                    'Перевага — товар доставляється силою думки без пошти; ризик — потрібно побудувати власний аеропорт',
+                    'Перевага — повна відсутність спілкування з покупцями; ризик — надто висока заробітна плата вантажникам власного складу',
+                    'Перевага — держава оплачує 100% покупок клієнтів; ризик — потрібно отримати медичну ліцензію'
+                ],
+                correct: 0,
+                explanation: 'У дропшипінгу тобі не потрібні великі гроші на склад чи закупівлю партій товару наперед. Проте якщо постачальник затримає відправку або надішле брак, претензії та негативні відгуки отримає саме твій магазин.'
+            },
+
+            /* ---------------- СЛАЙД 10: ТЕОРІЯ — ЗРОСТАННЯ БІЗНЕСУ Й ВИТРАТ + ТОЧНИЙ ГРАФІК ---------------- */
+            {
+                type: 'theory',
+                render: () => `
+                    <div class="slide-card rounded-3xl p-5 sm:p-8 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h2 class="text-2xl sm:text-4xl font-black text-teal-900 flex items-center gap-3">
+                                <i class="fa-solid fa-chart-line text-amber-500"></i>
+                                Зростання бізнесу, масштабування та баланс витрат
+                            </h2>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                            <!-- Точний дволінійний SVG-графік: Поступове vs Швидке масштабування -->
+                            <div class="lg:col-span-7 bg-slate-50 border-2 border-teal-500 rounded-2xl p-3.5 flex flex-col justify-between">
+                                <div class="flex flex-wrap items-center justify-between gap-1 px-2 text-xs sm:text-sm font-black">
+                                    <span class="text-teal-950">Динаміка фінансового результату (умовна модель, тис. грн)</span>
+                                    <div class="flex items-center gap-3">
+                                        <span class="text-emerald-700"><span class="inline-block w-3 h-1 bg-emerald-600 align-middle mr-1"></span>Поступове</span>
+                                        <span class="text-amber-700"><span class="inline-block w-3 h-1 bg-amber-600 align-middle mr-1"></span>Швидке масштабування</span>
+                                    </div>
+                                </div>
+                                <svg viewBox="0 0 540 220" class="w-full h-auto my-auto" aria-label="Графік поступового зростання і швидкого масштабування">
+                                    <!-- Горизонтальна сітка: y = 24 + ((120 - val)/180)*156 -->
+                                    <!-- +120 => 24, +60 => 76, 0 => 128, -60 => 180 -->
+                                    <line x1="56" y1="24" x2="515" y2="24" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+                                    <text x="50" y="28" text-anchor="end" font-size="11" font-weight="800" fill="#475569">+120</text>
+                                    <line x1="56" y1="76" x2="515" y2="76" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+                                    <text x="50" y="80" text-anchor="end" font-size="11" font-weight="800" fill="#475569">+60</text>
+                                    <!-- Лінія окупності 0 -->
+                                    <line x1="56" y1="128" x2="518" y2="128" stroke="#0f172a" stroke-width="1.8" stroke-dasharray="6 3"/>
+                                    <text x="50" y="132" text-anchor="end" font-size="11.5" font-weight="900" fill="#0f172a">0</text>
+                                    <text x="513" y="143" text-anchor="end" font-size="9.5" font-weight="800" fill="#475569">Точка окупності</text>
+                                    <line x1="56" y1="180" x2="515" y2="180" stroke="#cbd5e1"/>
+                                    <text x="50" y="184" text-anchor="end" font-size="11" font-weight="800" fill="#475569">−60</text>
+
+                                    <!-- Вертикальна вісь -->
+                                    <line x1="56" y1="18" x2="56" y2="186" stroke="#0f172a" stroke-width="2"/>
+                                    <!-- Осі місяців (0, 2, 4, 6, 8, 10, 12; step = 76.5) -->
+                                    <text x="56" y="200" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">0</text>
+                                    <text x="132.5" y="200" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">2</text>
+                                    <text x="209" y="200" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">4</text>
+                                    <text x="285.5" y="200" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">6</text>
+                                    <text x="362" y="200" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">8</text>
+                                    <text x="438.5" y="200" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">10</text>
+                                    <text x="515" y="200" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">12</text>
+                                    <text x="285.5" y="216" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">Місяці розвитку бізнесу</text>
+
+                                    <!-- Лінія 1: Поступове зростання (-10, -5, +5, +18, +32, +48, +65) -->
+                                    <polyline points="56,136.7 132.5,132.3 209,123.7 285.5,112.4 362,100.3 438.5,86.4 515,71.7"
+                                              fill="none" stroke="#059669" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+                                    <circle cx="56" cy="136.7" r="4" fill="#059669"/>
+                                    <circle cx="285.5" cy="112.4" r="4" fill="#059669"/>
+                                    <circle cx="515" cy="71.7" r="4.5" fill="#059669"/>
+                                    <text x="506" y="64" text-anchor="end" font-size="11" font-weight="900" fill="#065f46">+65</text>
+
+                                    <!-- Лінія 2: Швидке масштабування (-55, -45, -20, +15, +55, +88, +115) -->
+                                    <polyline points="56,175.7 132.5,167.0 209,145.3 285.5,115.0 362,80.3 438.5,51.7 515,28.3"
+                                              fill="none" stroke="#d97706" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+                                    <circle cx="56" cy="175.7" r="4" fill="#d97706"/>
+                                    <circle cx="285.5" cy="115.0" r="4" fill="#d97706"/>
+                                    <circle cx="515" cy="28.3" r="4.5" fill="#d97706"/>
+                                    <text x="506" y="21" text-anchor="end" font-size="11" font-weight="900" fill="#b45309">+115</text>
+                                    <text x="64" y="172" font-size="9.5" font-weight="800" fill="#b45309">більше вкладень!</text>
+                                </svg>
+                            </div>
+
+                            <!-- Порівняння стратегій + ресурс часу -->
+                            <div class="lg:col-span-5 flex flex-col justify-between gap-3 text-sm sm:text-base font-bold">
+                                <div class="bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-4 flex-1 flex flex-col justify-center">
+                                    <div class="text-base sm:text-lg font-black text-emerald-950">🐢 Поступове зростання</div>
+                                    <p class="text-slate-800">Зменшує фінансові ризики на старті, але може уповільнити захоплення ринку.</p>
+                                </div>
+                                <div class="bg-amber-50 border-2 border-amber-400 rounded-2xl p-4 flex-1 flex flex-col justify-center">
+                                    <div class="text-base sm:text-lg font-black text-amber-950">🚀 Швидке масштабування</div>
+                                    <p class="text-slate-800">Допомагає випередити конкурентів, проте потребує великих вкладень і несе більше ризиків.</p>
+                                </div>
+                                <div class="bg-teal-50 border-2 border-teal-400 rounded-2xl p-4 flex-1 flex flex-col justify-center">
+                                    <div class="text-sm sm:text-base font-black text-teal-950"><i class="fa-solid fa-clock mr-1.5"></i>Не грошима єдиними:</div>
+                                    <p class="text-slate-800">Коли бракує грошей — доводиться вкладати <strong>більше часу, енергії та креативності</strong>.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 5-компонентна формула зростання клієнтури -->
+                        <div class="bg-teal-900 rounded-2xl p-3.5 flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm font-black text-white">
+                            <span class="text-amber-300 mr-1">ЗРОСТАННЯ КЛІЄНТУРИ:</span>
+                            <span class="bg-white/15 border border-teal-300 px-2.5 py-1 rounded-xl">💰 Більше ресурсів</span>
+                            <span class="text-amber-300">+</span>
+                            <span class="bg-white/15 border border-teal-300 px-2.5 py-1 rounded-xl">📋 Ефективніші процеси</span>
+                            <span class="text-amber-300">+</span>
+                            <span class="bg-white/15 border border-teal-300 px-2.5 py-1 rounded-xl">🎧 Кращий сервіс</span>
+                            <span class="text-amber-300">+</span>
+                            <span class="bg-white/15 border border-teal-300 px-2.5 py-1 rounded-xl">🤖 Автоматизація</span>
+                            <span class="text-amber-300">+</span>
+                            <span class="bg-white/15 border border-teal-300 px-2.5 py-1 rounded-xl">📣 Нові канали продажу</span>
+                        </div>
+                    </div>
+                `
+            },
+
+            /* ---------------- СЛАЙД 11: ЗАВДАННЯ 5/12 (МАСШТАБУВАННЯ) ---------------- */
+            {
+                type: 'choice',
+                taskNum: 5,
+                topicLabel: 'Масштабування бізнесу та окупність інвестицій',
+                question: 'Уяви перетворення маленької ювелірної майстерні на велику компанію. Як підприємцю правильно вирішити, чи варто швидко масштабувати справу?',
+                options: [
+                    'Знайти баланс між темпами зростання, реальним попитом клієнтів, фінансовими можливостями та строком окупності інвестицій',
+                    'Завжди брати максимальний кредит на 10 нових філій, навіть якщо попит ще не перевірено',
+                    'Ніколи не наймати помічників і не рекламуватися, щоб витрати завжди дорівнювали нулю',
+                    'Орієнтуватися лише на кількість лайків у чужому акаунті, не рахуючи витрати й прибуток'
+                ],
+                correct: 0,
+                explanation: 'Швидке масштабування допомагає випередити конкурентів, але несе підвищені витрати й ризики. Головне правило — узгоджувати темп розширення з підтвердженим попитом і власним фінансовим ресурсом.'
+            },
+
+            /* ---------------- СЛАЙД 12: ТЕОРІЯ + ІНТЕРАКТИВ «МОРЕ МОЖЛИВОСТЕЙ» ---------------- */
+            {
+                type: 'theory',
+                onMount: () => selectCapitalSource(0),
+                render: () => `
+                    <div class="slide-card rounded-3xl p-5 sm:p-8 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h2 class="text-2xl sm:text-4xl font-black text-teal-900 flex items-center gap-3">
+                                <i class="fa-solid fa-sailboat text-amber-500"></i>
+                                Море можливостей: де знайти стартовий капітал
+                            </h2>
+                            <span class="bg-amber-100 text-amber-950 border border-amber-400 font-black text-sm sm:text-base px-3.5 py-1 rounded-full">
+                                <i class="fa-solid fa-hand-pointer mr-1"></i>Натисни на вітрильник!
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                            <!-- Інтерактивне море із 6 вітрильниками -->
+                            <div class="lg:col-span-6 bg-sky-50 border-2 border-teal-400 rounded-2xl p-2.5">
+                                <svg viewBox="0 0 480 265" class="w-full h-auto select-none" aria-label="Море з 6 вітрильниками стартового капіталу">
+                                    <!-- Небо та сонце -->
+                                    <circle cx="425" cy="36" r="22" fill="#fde047" opacity="0.9"/>
+                                    <path d="M0 100 Q120 82 240 100 T480 100 V265 H0 Z" fill="#bae6fd"/>
+                                    <path d="M0 165 Q100 148 200 165 T400 165 T480 165 V265 H0 Z" fill="#7dd3fc"/>
+                                    <path d="M0 225 Q120 212 240 225 T480 225 V265 H0 Z" fill="#38bdf8"/>
+
+                                    <!-- 6 інтерактивних човників -->
+                                    <!-- 0: Власні кошти -->
+                                    <g id="boat-0" onclick="selectCapitalSource(0)" class="cursor-pointer boat-anim">
+                                        <line x1="80" y1="30" x2="80" y2="95" stroke="#78350f" stroke-width="3"/>
+                                        <polygon points="80,32 128,88 80,88" fill="#ffffff" stroke="#0d9488" stroke-width="2.5"/>
+                                        <text x="97" y="77" font-size="18">🐷</text>
+                                        <path d="M40 94 H122 L112 114 H50 Z" fill="#0f766e"/>
+                                        <text x="81" y="108" text-anchor="middle" font-size="10.5" font-weight="900" fill="#fde047">1. Власні</text>
+                                    </g>
+                                    <!-- 1: Позики рідних -->
+                                    <g id="boat-1" onclick="selectCapitalSource(1)" class="cursor-pointer boat-anim boat-anim-delay-1">
+                                        <line x1="238" y1="30" x2="238" y2="95" stroke="#78350f" stroke-width="3"/>
+                                        <polygon points="238,32 286,88 238,88" fill="#ffffff" stroke="#f59e0b" stroke-width="2.5"/>
+                                        <text x="253" y="77" font-size="18">🤝</text>
+                                        <path d="M198 94 H280 L270 114 H208 Z" fill="#d97706"/>
+                                        <text x="239" y="108" text-anchor="middle" font-size="10.5" font-weight="900" fill="#ffffff">2. Позики</text>
+                                    </g>
+                                    <!-- 2: Партнерство -->
+                                    <g id="boat-2" onclick="selectCapitalSource(2)" class="cursor-pointer boat-anim boat-anim-delay-2">
+                                        <line x1="382" y1="38" x2="382" y2="103" stroke="#78350f" stroke-width="3"/>
+                                        <polygon points="382,40 430,96 382,96" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>
+                                        <text x="396" y="85" font-size="18">💡</text>
+                                        <path d="M342 102 H424 L414 122 H352 Z" fill="#0369a1"/>
+                                        <text x="383" y="116" text-anchor="middle" font-size="10.5" font-weight="900" fill="#ffffff">3. Інвестор</text>
+                                    </g>
+                                    <!-- 3: Банківський кредит -->
+                                    <g id="boat-3" onclick="selectCapitalSource(3)" class="cursor-pointer boat-anim boat-anim-delay-3">
+                                        <line x1="112" y1="138" x2="112" y2="203" stroke="#78350f" stroke-width="3"/>
+                                        <polygon points="112,140 160,196 112,196" fill="#ffffff" stroke="#dc2626" stroke-width="2.5"/>
+                                        <text x="126" y="185" font-size="18">🏦</text>
+                                        <path d="M72 202 H154 L144 222 H82 Z" fill="#b91c1c"/>
+                                        <text x="113" y="216" text-anchor="middle" font-size="10.5" font-weight="900" fill="#ffffff">4. Кредит</text>
+                                    </g>
+                                    <!-- 4: Держпрограми -->
+                                    <g id="boat-4" onclick="selectCapitalSource(4)" class="cursor-pointer boat-anim boat-anim-delay-4">
+                                        <line x1="258" y1="142" x2="258" y2="207" stroke="#78350f" stroke-width="3"/>
+                                        <polygon points="258,144 306,200 258,200" fill="#ffffff" stroke="#16a34a" stroke-width="2.5"/>
+                                        <text x="272" y="189" font-size="18">🎁</text>
+                                        <path d="M218 206 H300 L290 226 H228 Z" fill="#15803d"/>
+                                        <text x="259" y="220" text-anchor="middle" font-size="10.5" font-weight="900" fill="#ffffff">5. Гранти</text>
+                                    </g>
+                                    <!-- 5: Краудфандинг -->
+                                    <g id="boat-5" onclick="selectCapitalSource(5)" class="cursor-pointer boat-anim boat-anim-delay-5">
+                                        <line x1="402" y1="148" x2="402" y2="213" stroke="#78350f" stroke-width="3"/>
+                                        <polygon points="402,150 450,206 402,206" fill="#ffffff" stroke="#7c3aed" stroke-width="2.5"/>
+                                        <text x="415" y="195" font-size="18">🌐</text>
+                                        <path d="M362 212 H444 L434 232 H372 Z" fill="#6d28d9"/>
+                                        <text x="403" y="226" text-anchor="middle" font-size="10.5" font-weight="900" fill="#ffffff">6. Краудф.</text>
+                                    </g>
+                                </svg>
+                            </div>
+
+                            <!-- Панель опису + точні індикатори ризику й доступності -->
+                            <div class="lg:col-span-6 space-y-3">
+                                <div class="flex flex-wrap gap-1.5">
+                                    ${capitalSources.map((s, idx) => `
+                                        <button id="cap-btn-${idx}" onclick="selectCapitalSource(${idx})"
+                                                class="px-3 py-1.5 rounded-xl text-sm sm:text-base font-extrabold border-2 transition">
+                                            ${escapeHtml(s.shortTitle)}
+                                        </button>
+                                    `).join('')}
+                                </div>
+                                <div id="capital-info-panel" class="bg-teal-50 border-3 border-teal-600 rounded-2xl p-4 sm:p-5 space-y-2.5"></div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+
+            /* ---------------- СЛАЙД 13: ЗАВДАННЯ 6/12 (КОНСТРУКТОР ДЖЕРЕЛ КАПІТАЛУ) ---------------- */
+            {
+                type: 'builder',
+                taskNum: 6,
+                topicLabel: 'Вибір оптимального джерела стартового капіталу',
+                prompt: 'Підбери найвідповідальніше та найдоцільніше джерело фінансування для кожної з трьох реальних бізнес-ситуацій:',
+                categories: [
+                    {
+                        id: 'cap_sit_1',
+                        label: '1. Школярі вигадали корисний екоприлад і хочуть зібрати кошти від небайдужих людей в обмін на бонуси чи перший зразок:',
+                        correct: 'crowd',
+                        options: [
+                            { value: '', text: '— Обери джерело капіталу —' },
+                            { value: 'crowd', text: 'Краудфандинг' },
+                            { value: 'bank', text: 'Великий банківський кредит під заставу квартири' },
+                            { value: 'own', text: 'Продаж сімейного автомобіля' }
+                        ]
+                    },
+                    {
+                        id: 'cap_sit_2',
+                        label: '2. ІТ-проєкт має чіткий бізнес-план і високу перспективу прибутку; шукає досвідченого співвласника із капіталом:',
+                        correct: 'partner',
+                        options: [
+                            { value: '', text: '— Обери джерело капіталу —' },
+                            { value: 'friends', text: 'Усна позика у знайомих без жодної розписки' },
+                            { value: 'partner', text: 'Партнерство або інвестиції' },
+                            { value: 'own', text: 'Витратити всі кошти на подарункові листівки' }
+                        ]
+                    },
+                    {
+                        id: 'cap_sit_3',
+                        label: '3. Працюючий цех із прогнозованим стабільним доходом, кредитною історією й заставою бере гроші на нову лінію:',
+                        correct: 'bank',
+                        options: [
+                            { value: '', text: '— Обери джерело капіталу —' },
+                            { value: 'bank', text: 'Банківський кредит для бізнесу' },
+                            { value: 'crowd', text: 'Просити пожертви у сусідів' },
+                            { value: 'friends', text: 'Таємно позичити в однокласника' }
+                        ]
+                    }
+                ],
+                correctSummaryText: '1 — Краудфандинг; 2 — Партнерство/інвестиції; 3 — Банківський кредит',
+                explanation: 'Для перевірки попиту та суспільно корисних ідей ідеально пасує краудфандинг; для масштабування стартапу з бізнес-планом — інвестори чи партнери; а банківський кредит виправданий лише тоді, коли бізнес уже має прогнозований дохід для сплати відсотків!'
+            },
+
+            /* ---------------- СЛАЙД 14: ТЕОРІЯ — СТАТУТНИЙ VS СТАРТОВИЙ КАПІТАЛ + ЧЕКЛІСТ КРЕДИТУ ---------------- */
+            {
+                type: 'theory',
+                render: () => `
+                    <div class="slide-card rounded-3xl p-5 sm:p-8 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h2 class="text-2xl sm:text-4xl font-black text-teal-900 flex items-center gap-3">
+                                <i class="fa-solid fa-scale-balanced text-amber-500"></i>
+                                Статутний капітал та підготовка до кредиту
+                            </h2>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                            <!-- Діаграма порівняння: Стартовий vs Статутний капітал -->
+                            <div class="lg:col-span-6 bg-teal-50 border-2 border-teal-500 rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+                                <h3 class="text-lg sm:text-xl font-black text-teal-950 text-center">Не ототожнюємо! Порівняння понять:</h3>
+                                <svg viewBox="0 0 460 190" class="w-full h-auto my-auto" aria-label="Стартовий vs Статутний капітал">
+                                    <!-- Зовнішнє коло: Стартовий капітал -->
+                                    <ellipse cx="230" cy="98" rx="212" ry="80" fill="#ccfbf1" stroke="#0f766e" stroke-width="3"/>
+                                    <text x="230" y="38" text-anchor="middle" font-size="14" font-weight="900" fill="#115e59">СТАРТОВИЙ КАПІТАЛ</text>
+                                    <text x="230" y="55" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">усі реальні кошти й ресурси для запуску бізнесу</text>
+                                    <!-- Приклади навколо внутрішнього кола -->
+                                    <text x="86" y="102" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">⚙️ Обладнання</text>
+                                    <text x="86" y="118" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">📣 Реклама</text>
+                                    <text x="372" y="102" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">📦 Товари/сировина</text>
+                                    <text x="372" y="118" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">🤝 Позики/гранти</text>
+
+                                    <!-- Внутрішнє коло: Статутний капітал -->
+                                    <ellipse cx="230" cy="116" rx="98" ry="48" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+                                    <text x="230" y="107" text-anchor="middle" font-size="13" font-weight="900" fill="#92400e">СТАТУТНИЙ</text>
+                                    <text x="230" y="123" text-anchor="middle" font-size="13" font-weight="900" fill="#92400e">КАПІТАЛ</text>
+                                    <text x="230" y="140" text-anchor="middle" font-size="10.2" font-weight="800" fill="#78350f">юридично закріплені внески</text>
+                                    <text x="230" y="153" text-anchor="middle" font-size="10.2" font-weight="800" fill="#78350f">засновників у документах</text>
+                                </svg>
+                                <div class="text-xs sm:text-sm font-black text-center text-teal-900">
+                                    Наявність статутного капіталу сама собою не гарантує успіху компанії!
+                                </div>
+                            </div>
+
+                            <!-- Чекліст запитань у банку перед кредитом -->
+                            <div class="lg:col-span-6 bg-amber-50 border-2 border-amber-400 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-2.5">
+                                <h3 class="text-lg sm:text-xl font-black text-amber-950 flex items-center gap-2">
+                                    <i class="fa-solid fa-building-columns text-amber-600"></i>
+                                    Ідеш у банк по кредит? Запитай про 5 речей!
+                                </h3>
+                                <ul class="space-y-1.5 text-sm sm:text-base font-bold text-slate-800">
+                                    <li class="bg-white border border-amber-300 rounded-xl px-3 py-1.5"><strong>1. Реальна відсоткова ставка</strong> та чи змінюється вона протягом строку.</li>
+                                    <li class="bg-white border border-amber-300 rounded-xl px-3 py-1.5"><strong>2. Приховані комісії</strong> (за видачу, обслуговування рахунку, страхування).</li>
+                                    <li class="bg-white border border-amber-300 rounded-xl px-3 py-1.5"><strong>3. Точний графік платежів</strong> (скільки гривень і якого числа платити).</li>
+                                    <li class="bg-white border border-amber-300 rounded-xl px-3 py-1.5"><strong>4. Застава або поручитель</strong> і ризики в разі затримки оплати (штрафи, пеня).</li>
+                                    <li class="bg-white border border-amber-300 rounded-xl px-3 py-1.5"><strong>5. Умови дострокового погашення</strong> — чи немає штрафу за ранню виплату.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+
+            /* ---------------- СЛАЙД 15: ЗАВДАННЯ 7/12 (СТАТУТНИЙ КАПІТАЛ) ---------------- */
+            {
+                type: 'choice',
+                taskNum: 7,
+                topicLabel: 'Відмінність між статутним і стартовим капіталом',
+                question: 'Чим статутний капітал підприємства відрізняється від загального стартового капіталу?',
+                options: [
+                    'Статутний капітал — це юридично зафіксовані внески засновників в установчих документах, а стартовий капітал — усі реальні кошти й ресурси, потрібні для запуску справи',
+                    'Це одне й те саме слово, яке використовується виключно в магазинах одягу',
+                    'Статутний капітал дає держава як подарунок, а стартовий завжди беруть у друзів',
+                    'Статутний капітал автоматично гарантує, що підприємство ніколи не збанкрутує'
+                ],
+                correct: 0,
+                explanation: 'Статутний капітал формує юридичну базу підприємства (внески засновників при реєстрації, які можна поповнювати). Проте реальний старт часто вимагає більшого чи гнучкішого стартового капіталу, а успіх залежить від ідей, клієнтів і управління.'
+            },
+
+            /* ---------------- СЛАЙД 16: ЗАВДАННЯ 8/12 (КРЕДИТ) ---------------- */
+            {
+                type: 'choice',
+                taskNum: 8,
+                topicLabel: 'Відповідальне кредитування бізнесу',
+                question: 'Ти прийшов у банк домовлятися про кредит для власної майстерні. Який набір запитань є найважливішим до підписання договору?',
+                options: [
+                    'Яка реальна річна ставка й повна сума переплати, чи є комісії, який графік платежів, що буде заставою і які умови дострокового погашення?',
+                    'У який колір пофарбовано стіни банку та яку марку кави п’є директор?',
+                    'Чи можна повернути гроші лише тоді, коли мені самому захочеться, без будь-якого графіка?',
+                    'Скільки коштує відпустка працівників банку влітку?'
+                ],
+                correct: 0,
+                explanation: 'Перш ніж брати кредит, підприємець мусить точно порахувати повну вартість позики (ставка + комісії + страховка), перевірити, чи витримає бізнес щомісячний платіж, і знати про штрафи й ризик втрати застави.'
+            },
+
+            /* ---------------- СЛАЙД 17: ТЕОРІЯ — ЛІЗИНГ: СХЕМА + ТОЧНИЙ ГРАФІК КУПІВЛЯ VS КРЕДИТ VS ЛІЗИНГ ---------------- */
+            {
+                type: 'theory',
+                render: () => `
+                    <div class="slide-card rounded-3xl p-5 sm:p-8 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h2 class="text-2xl sm:text-4xl font-black text-teal-900 flex items-center gap-3">
+                                <i class="fa-solid fa-car-side text-amber-500"></i>
+                                Лізинг: користуюся зараз — викуплю потім!
+                            </h2>
+                            <span class="bg-teal-100 text-teal-950 border border-teal-400 font-black text-base sm:text-lg px-4 py-1 rounded-full">
+                                Словничок
+                            </span>
+                        </div>
+
+                        <div class="bg-teal-50 border-2 border-teal-500 rounded-2xl px-4 py-3 text-base sm:text-lg font-bold text-slate-800">
+                            <strong class="text-teal-950">Лізинг обладнання</strong> — передання майна в користування на певний строк за плату з можливістю подальшого викупу за залишковою вартістю або повернення власнику.
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                            <!-- 4 кроки як працює лізинг -->
+                            <div class="lg:col-span-5 grid grid-cols-2 gap-3 text-xs sm:text-sm font-bold">
+                                <div class="bg-amber-50 border-2 border-amber-400 rounded-2xl p-3.5 flex flex-col justify-center">
+                                    <div class="text-lg font-black text-amber-700 mb-0.5">1️⃣ Купівля</div>
+                                    <p class="text-slate-800">Лізингодавець купує потрібне підприємцю обладнання або авто.</p>
+                                </div>
+                                <div class="bg-teal-50 border-2 border-teal-400 rounded-2xl p-3.5 flex flex-col justify-center">
+                                    <div class="text-lg font-black text-teal-700 mb-0.5">2️⃣ Передача</div>
+                                    <p class="text-slate-800">Передає майно в користування на визначений договором строк.</p>
+                                </div>
+                                <div class="bg-sky-50 border-2 border-sky-400 rounded-2xl p-3.5 flex flex-col justify-center">
+                                    <div class="text-lg font-black text-sky-700 mb-0.5">3️⃣ Внески</div>
+                                    <p class="text-slate-800">Підприємець працює на техніці й регулярно сплачує лізингові платежі.</p>
+                                </div>
+                                <div class="bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-3.5 flex flex-col justify-center">
+                                    <div class="text-lg font-black text-emerald-700 mb-0.5">4️⃣ Фінал</div>
+                                    <p class="text-slate-800">Викуп за залишковою вартістю або повернення майна власнику.</p>
+                                </div>
+                            </div>
+
+                            <!-- Точний математичний графік накопичених виплат (обладнання 120 000 грн, 24 міс.) -->
+                            <div class="lg:col-span-7 bg-slate-50 border-2 border-teal-500 rounded-2xl p-3.5 flex flex-col justify-between">
+                                <div class="flex flex-wrap items-center justify-between gap-1 px-1 text-xs sm:text-sm font-black">
+                                    <span class="text-teal-950">Накопичені виплати (обладнання 120 000 ₴, 24 міс.)</span>
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="text-slate-600">— Купівля</span>
+                                        <span class="text-sky-700">-- Кредит 20%</span>
+                                        <span class="text-emerald-700">— Лізинг</span>
+                                    </div>
+                                </div>
+                                <svg viewBox="0 0 580 232" class="w-full h-auto my-auto" aria-label="Точний графік Купівля vs Кредит vs Лізинг">
+                                    <!-- Координати: x: 64..536 (w=472, 19.67 px/міс), y: 24..192 (h=168, 0..160k) -->
+                                    <!-- 160k=>24, 120k=>66, 80k=>108, 40k=>150, 0=>192 -->
+                                    <line x1="64" y1="24" x2="536" y2="24" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+                                    <text x="58" y="28" text-anchor="end" font-size="11" font-weight="800" fill="#475569">160 тис.</text>
+                                    <line x1="64" y1="66" x2="536" y2="66" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+                                    <text x="58" y="70" text-anchor="end" font-size="11" font-weight="800" fill="#475569">120 тис.</text>
+                                    <line x1="64" y1="108" x2="536" y2="108" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+                                    <text x="58" y="112" text-anchor="end" font-size="11" font-weight="800" fill="#475569">80 тис.</text>
+                                    <line x1="64" y1="150" x2="536" y2="150" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+                                    <text x="58" y="154" text-anchor="end" font-size="11" font-weight="800" fill="#475569">40 тис.</text>
+                                    <!-- Осі -->
+                                    <line x1="64" y1="16" x2="64" y2="192" stroke="#0f172a" stroke-width="2"/>
+                                    <line x1="64" y1="192" x2="540" y2="192" stroke="#0f172a" stroke-width="2"/>
+                                    <text x="58" y="196" text-anchor="end" font-size="11" font-weight="800" fill="#475569">0</text>
+                                    <!-- Місяці (step = 118 for 6 міс.) -->
+                                    <text x="64" y="209" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">0</text>
+                                    <text x="182" y="209" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">6</text>
+                                    <text x="300" y="209" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">12</text>
+                                    <text x="418" y="209" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">18</text>
+                                    <text x="536" y="209" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">24 міс.</text>
+
+                                    <!-- 1. Купівля: 120 000 одразу (y=66) -->
+                                    <line x1="64" y1="66" x2="536" y2="66" stroke="#475569" stroke-width="3"/>
+                                    <circle cx="64" cy="66" r="4" fill="#475569"/>
+                                    <text x="72" y="59" font-size="10.5" font-weight="900" fill="#334155">120 000 ₴ одразу</text>
+
+                                    <!-- 2. Кредит (20% річних, 6 108 грн/міс): m0=0, m6=36648(153.5), m12=73296(115.0), m18=109944(76.6), m24=146592(38.1) -->
+                                    <polyline points="64,192 182,153.5 300,115.0 418,76.6 536,38.1"
+                                              fill="none" stroke="#0284c7" stroke-width="3" stroke-dasharray="6 4"/>
+                                    <circle cx="536" cy="38.1" r="4" fill="#0284c7"/>
+                                    <text x="530" y="49" text-anchor="end" font-size="10.5" font-weight="900" fill="#0369a1">146,6 тис.</text>
+
+                                    <!-- 3. Лізинг (аванс 24k + 4 900/міс + викуп 12k): m0=24k(166.8), m6=53.4k(135.9), m12=82.8k(105.1), m18=112.2k(74.2), m24=141.6k(43.3)->153.6k(30.7) -->
+                                    <polyline points="64,166.8 182,135.9 300,105.1 418,74.2 536,43.3 536,30.7"
+                                              fill="none" stroke="#059669" stroke-width="3.5" stroke-linejoin="round"/>
+                                    <circle cx="64" cy="166.8" r="4.5" fill="#059669"/>
+                                    <text x="72" y="162" font-size="10" font-weight="900" fill="#065f46">Аванс 24 000 ₴</text>
+                                    <circle cx="536" cy="30.7" r="4.5" fill="#059669"/>
+                                    <text x="530" y="21" text-anchor="end" font-size="10.5" font-weight="900" fill="#065f46">153,6 тис. (з викупом)</text>
+
+                                    <!-- Підпис внизу -->
+                                    <text x="300" y="227" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">На старті лізинг потребує в 5 разів менше грошей, але в підсумку може бути дорожчим!</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+
+            /* ---------------- СЛАЙД 18: ТЕОРІЯ — ЛІЗИНГ VS КРЕДИТ + ПЕРЕВАГИ/НЕДОЛІКИ ---------------- */
+            {
+                type: 'theory',
+                render: () => `
+                    <div class="slide-card rounded-3xl p-5 sm:p-8 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h2 class="text-2xl sm:text-4xl font-black text-teal-900 flex items-center gap-3">
+                                <i class="fa-solid fa-table-columns text-amber-500"></i>
+                                Лізинг і кредит: у чому різниця та коли вигідно?
+                            </h2>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                            <!-- Порівняльна таблиця Лізинг vs Кредит -->
+                            <div class="lg:col-span-6 overflow-x-auto bg-white border-2 border-teal-500 rounded-2xl">
+                                <table class="w-full text-left border-collapse text-sm sm:text-base">
+                                    <thead>
+                                        <tr class="bg-teal-800 text-white">
+                                            <th class="p-3 font-black">Ознака</th>
+                                            <th class="p-3 font-black text-amber-300">Лізинг</th>
+                                            <th class="p-3 font-black text-sky-200">Кредит</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="font-bold divide-y divide-slate-200">
+                                        <tr>
+                                            <td class="p-3 text-slate-700">Що отримуєш?</td>
+                                            <td class="p-3 bg-teal-50/60">Конкретну техніку / авто</td>
+                                            <td class="p-3 bg-sky-50/60">Гроші на рахунок</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 text-slate-700">Хто власник?</td>
+                                            <td class="p-3 bg-teal-50/60">Лізингодавець (до викупу)</td>
+                                            <td class="p-3 bg-sky-50/60">Одразу покупець / бізнес</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 text-slate-700">Додаткова застава</td>
+                                            <td class="p-3 bg-teal-50/60">Зазвичай не потрібна</td>
+                                            <td class="p-3 bg-sky-50/60">Часто потрібна застава / поручитель</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Таблиця переваг і недоліків лізингу -->
+                            <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm sm:text-base font-bold">
+                                <div class="bg-emerald-50 border-2 border-emerald-500 rounded-2xl p-4 space-y-1.5 flex flex-col justify-center">
+                                    <div class="text-base sm:text-lg font-black text-emerald-900">✅ Переваги лізингу</div>
+                                    <ul class="space-y-1 text-slate-800">
+                                        <li>• Швидкий доступ до сучасної техніки</li>
+                                        <li>• Оновлення без купівлі у власність</li>
+                                        <li>• Не треба відразу вкладати всю суму</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-rose-50 border-2 border-rose-400 rounded-2xl p-4 space-y-1.5 flex flex-col justify-center">
+                                    <div class="text-base sm:text-lg font-black text-rose-900">⚠️ Недоліки лізингу</div>
+                                    <ul class="space-y-1 text-slate-800">
+                                        <li>• Загальна сума виплат буває вищою</li>
+                                        <li>• Майно не належить тобі до викупу</li>
+                                        <li>• Можливі обмеження в користуванні</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Коли лізинг вигідний -->
+                        <div class="accent-bubble rounded-2xl p-3.5 text-base sm:text-lg font-bold text-slate-900">
+                            <span class="font-black text-amber-900 mr-2"><i class="fa-solid fa-star text-amber-600 mr-1"></i>Лізинг вигідний, якщо:</span>
+                            (1) потрібна техніка/транспорт, але бракує грошей на повну купівлю •
+                            (2) важливо швидко запустити виробництво чи послугу •
+                            (3) бізнес прагне оновлювати обладнання кожні кілька років.
+                        </div>
+                    </div>
+                `
+            },
+
+            /* ---------------- СЛАЙД 19: ЗАВДАННЯ 9/12 (КЛАСИФІКАЦІЯ «ЛІЗИНГ ЧИ КРЕДИТ?») ---------------- */
+            {
+                type: 'classify',
+                taskNum: 9,
+                topicLabel: 'Порівняння лізингу та кредиту',
+                prompt: 'Розподіли 6 характеристик між двома фінансовими інструментами — «Лізинг» та «Кредит»:',
+                categories: [
+                    { value: 'leasing', label: 'Лізинг' },
+                    { value: 'credit', label: 'Кредит' }
+                ],
+                items: [
+                    { text: 'Підприємець отримує конкретне обладнання чи авто, а не гроші', correct: 'leasing' },
+                    { text: 'Гроші переказуються на рахунок, і ти одразу стаєш власником купленого майна', correct: 'credit' },
+                    { text: 'До повного викупу власником майна залишається фінансова компанія', correct: 'leasing' },
+                    { text: 'Зазвичай потребує кредитної історії, застави або поручителя', correct: 'credit' },
+                    { text: 'Після закінчення строку можна повернути техніку й оновити її на нову', correct: 'leasing' },
+                    { text: 'Немає обмежень щодо використання купленого майна від першого дня', correct: 'credit' }
+                ],
+                correctSummaryText: '1, 3, 5 — Лізинг; 2, 4, 6 — Кредит',
+                explanation: 'У кредиті ти береш гроші й одразу стаєш власником купленого товару (часто під заставу). У лізингу ти отримуєш у користування конкретну техніку без додаткової застави, можеш її оновити або викупити наприкінці строку.'
+            },
+
+            /* ---------------- СЛАЙД 20: ЗАВДАННЯ 10/12 (КОЛИ ЛІЗИНГ ВИГІДНИЙ) ---------------- */
+            {
+                type: 'choice',
+                taskNum: 10,
+                topicLabel: 'Умови вигідного використання лізингу',
+                question: 'Служба доставки хоче терміново випустити на маршрут 3 нові фургони, але не має всієї суми для купівлі, до того ж планує міняти авто на новіші кожні 3 роки. Яке рішення найвигідніше?',
+                options: [
+                    'Оформити лізинг: швидко отримати сучасний транспорт без повної оплати одразу й оновити його після завершення договору',
+                    'Чекати 10 років, відкладаючи решту з покупок, і лише тоді почати роботу',
+                    'Взяти готівкову позику без письмового договору в незнайомця на вулиці',
+                    'Орендувати 3 дитячі самокати замість вантажних фургонів'
+                ],
+                correct: 0,
+                explanation: 'Саме для швидкого запуску, браку великих стартових заощаджень та регулярного оновлення техніки кожні кілька років лізинг є оптимальним фінансовим інструментом.'
+            },
+
+            /* ---------------- СЛАЙД 21: ЗАВДАННЯ 11/12 (ФІНАНСОВИЙ КАЛЬКУЛЯТОР ЛІЗИНГУ) ---------------- */
+            {
+                type: 'finance_calc',
+                taskNum: 11,
+                topicLabel: 'Практичний розрахунок умов лізингу обладнання',
+                prompt: 'Швейній майстерні потрібна вишивальна машина вартістю 100 000 грн. Лізингодавець пропонує договір на 24 місяці. Обчисли платежі майстерні!',
+                scenarioLines: [
+                    '• Вартість вишивальної машини: 100 000 грн.',
+                    '• Початковий аванс на старті: 20% від вартості машини.',
+                    '• Щомісячний лізинговий внесок: 4 000 грн/міс (строк: 24 місяці).',
+                    '• Залишкова вартість для викупу в кінці строку: 14 000 грн.'
+                ],
+                q1Label: '1. Скільки гривень авансу потрібно внести на старті (20% від 100 000 грн)?',
+                q1Correct: 20000,
+                q2Label: '2. Якою буде ЗАГАЛЬНА сума всіх виплат із викупом (аванс + 24 × 4 000 + 14 000)?',
+                q2Correct: 130000,
+                explanation: 'Початковий аванс становить 20% від 100 000 = 20 000 грн (це у 5 разів менше, ніж повна купівля!). За 24 місяці сплачується 24 × 4 000 = 96 000 грн. Разом із викупом: 20 000 + 96 000 + 14 000 = 130 000 грн (тобто на 30 000 грн дорожче за миттєву купівлю).'
+            },
+
+            /* ---------------- СЛАЙД 22: ЗАВДАННЯ 12/12 (ПІДСУМОК ТЕМИ) ---------------- */
+            {
+                type: 'choice',
+                taskNum: 12,
+                topicLabel: 'Головний підсумок теми «Гроші — не старт, а інструмент»',
+                question: 'Який підсумковий висновок найточніше відображає суть теми «Гроші — не старт, а інструмент»?',
+                options: [
+                    'Ідея й дії — це старт, а гроші та фінансові механізми (власні кошти, гранти, інвестиції, кредит, лізинг) — це інструменти для запуску та розвитку справи',
+                    'Без мільйона гривень на рахунку жодну підприємницьку діяльність в Україні розпочинати не варто',
+                    'Кредит і лізинг не мають жодних ризиків, тому їх можна підписувати не читаючи договорів',
+                    'Достатньо просто знайти стартовий капітал — бізнес автоматично працюватиме сам без зусиль і плану'
+                ],
+                correct: 0,
+                explanation: 'Підприємець починає з ідеї та власних ресурсів, а стартовий капітал залучає відповідально — через власні заощадження, гранти, партнерів, краудфандинг, кредит чи лізинг — зваживши всі ризики та умови договору.'
+            },
+
+            /* ---------------- СЛАЙД 23: ФІНАЛЬНИЙ СЕРТИФІКАТ + РЕФЛЕКСІЯ ---------------- */
+            {
+                type: 'summary',
+                render: () => buildSummarySlide()
+            }
+        ];
+
+        /* =========================================================================
+           4. ПЕРЕМІШУВАННЯ ВАРІАНТІВ ВІДПОВІДЕЙ У ТЕСТАХ
+           ========================================================================= */
+        function shuffleChoiceSlides() {
+            slides.forEach((slide) => {
+                if (slide.type !== 'choice' || !Array.isArray(slide.options)) return;
+                const paired = slide.options.map((text, index) => ({
+                    text,
+                    isCorrect: index === slide.correct
+                }));
+                for (let i = paired.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [paired[i], paired[j]] = [paired[j], paired[i]];
+                }
+                slide.options = paired.map(item => item.text);
+                slide.correct = paired.findIndex(item => item.isCorrect);
+            });
+        }
+
+        /* =========================================================================
+           5. РЕНДЕРИНГ СЛАЙДА ТА ОНОВЛЕННЯ ШАПКИ
+           ========================================================================= */
+        function renderCurrentSlide() {
+            const slide = slides[state.currentSlide];
+            const container = document.getElementById('slide-container');
+            const total = slides.length;
+
+            document.getElementById('slide-counter').textContent = `Слайд ${state.currentSlide + 1} / ${total}`;
+            document.getElementById('score-val').textContent = state.score;
+            const pct = Math.round(((state.currentSlide + 1) / total) * 100);
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+
+            if (state.firstName && state.lastName) {
+                const nameEl = document.getElementById('header-student-name');
+                nameEl.textContent = `Учень / учениця 9 класу: ${state.firstName} ${state.lastName}`;
+                nameEl.classList.remove('hidden');
+            }
+
+            if (slide.type === 'choice') {
+                container.innerHTML = renderChoiceSlide(slide);
+            } else if (slide.type === 'builder') {
+                container.innerHTML = renderBuilderSlide(slide);
+            } else if (slide.type === 'classify') {
+                container.innerHTML = renderClassifySlide(slide);
+            } else if (slide.type === 'finance_calc') {
+                container.innerHTML = renderFinanceCalcSlide(slide);
+            } else {
+                container.innerHTML = slide.render();
+            }
+
+            document.getElementById('slide-viewport').scrollTop = 0;
+
+            if (typeof slide.onMount === 'function') {
+                slide.onMount();
+            }
+
+            updateFooterControls();
+            scheduleFit();
+        }
+
+        /* =========================================================================
+           6. ШАБЛОНИ ЗАВДАНЬ (1 СПРОБА, МИТТЄВИЙ ЗВОРОТНИЙ ЗВ’ЯЗОК, ЯК У index (2))
+           ========================================================================= */
+        function renderChoiceSlide(slide) {
+            return `
+                <div class="slide-card rounded-3xl p-6 sm:p-10 space-y-6 border-teal-400">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-teal-100 pb-4">
+                        <span class="bg-teal-800 text-amber-300 border border-amber-400 font-black text-lg sm:text-xl px-5 py-1.5 rounded-2xl shadow-sm">
+                            <i class="fa-solid fa-circle-question mr-2"></i>Завдання ${slide.taskNum} із 12
+                        </span>
+                        <span class="bg-amber-100 text-amber-950 font-extrabold text-base sm:text-lg px-4 py-1.5 rounded-full border border-amber-300">
+                            +1 бал за правильну відповідь (1 спроба)
+                        </span>
+                    </div>
+
+                    <h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 leading-snug">
+                        ${escapeHtml(slide.question)}
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="choice-grid">
+                        ${slide.options.map((opt, idx) => `
+                            <button id="opt-${idx}" onclick="submitChoice(${idx})"
+                                    class="btn-interactive text-left bg-slate-50 hover:bg-teal-50 border-3 border-slate-300 hover:border-teal-500 rounded-2xl p-5 text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-4 shadow-sm">
+                                <span class="w-11 h-11 rounded-xl bg-white border-2 border-teal-600 text-teal-900 font-black flex items-center justify-center shrink-0 text-xl">
+                                    ${String.fromCharCode(65 + idx)}
+                                </span>
+                                <span class="leading-snug">${escapeHtml(opt)}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <div id="task-feedback" class="hidden rounded-2xl p-5 sm:p-6 space-y-2 text-lg sm:text-2xl font-bold"></div>
+                </div>
+            `;
+        }
+
+        function submitChoice(selectedIdx) {
+            if (state.answeredSlides[state.currentSlide]) return;
+            const slide = slides[state.currentSlide];
+            const isCorrect = selectedIdx === slide.correct;
+
+            state.answeredSlides[state.currentSlide] = { isCorrect, topicLabel: slide.topicLabel };
+            if (isCorrect) {
+                state.score += 1;
+                document.getElementById('score-val').textContent = state.score;
+            }
+
+            slide.options.forEach((_, idx) => {
+                const btn = document.getElementById(`opt-${idx}`);
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-teal-50', 'hover:border-teal-500');
+                if (idx === slide.correct) {
+                    btn.className = 'text-left bg-emerald-100 border-4 border-emerald-500 rounded-2xl p-5 text-xl sm:text-2xl font-black text-emerald-950 flex items-center gap-4 shadow';
+                } else if (idx === selectedIdx && !isCorrect) {
+                    btn.className = 'text-left bg-rose-100 border-4 border-rose-500 rounded-2xl p-5 text-xl sm:text-2xl font-bold text-rose-950 flex items-center gap-4 opacity-95';
+                } else {
+                    btn.className = 'text-left bg-slate-100 border-2 border-slate-200 rounded-2xl p-5 text-xl sm:text-2xl font-bold text-slate-400 flex items-center gap-4 opacity-60';
+                }
+            });
+
+            showTaskFeedback(
+                isCorrect,
+                isCorrect ? 'Правильно! Нараховано +1 бал!' : 'Неправильно. Бал не нараховано (0 балів).',
+                isCorrect ? null : slide.options[slide.correct],
+                slide.explanation
+            );
+        }
+
+        /* Універсальний конструктор вибору із випадаючих списків (Завдання 6/12) */
+        function renderBuilderSlide(slide) {
+            return `
+                <div class="slide-card rounded-3xl p-5 sm:p-9 space-y-5 border-teal-500">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-teal-100 pb-3">
+                        <span class="bg-teal-800 text-amber-300 border border-amber-400 font-black text-lg sm:text-xl px-5 py-1.5 rounded-2xl shadow-sm">
+                            <i class="fa-solid fa-sailboat mr-2"></i>Практикум ${slide.taskNum} із 12
+                        </span>
+                        <span class="bg-amber-100 text-amber-950 font-extrabold text-base sm:text-lg px-4 py-1.5 rounded-full border border-amber-300">
+                            Підбір ресурсу • +1 бал
+                        </span>
+                    </div>
+
+                    <h2 class="text-xl sm:text-2xl md:text-3xl font-black text-slate-900 leading-snug">
+                        ${escapeHtml(slide.prompt)}
+                    </h2>
+
+                    <div class="bg-teal-50 border-2 border-teal-500 rounded-2xl p-4 sm:p-5 space-y-3">
+                        ${slide.categories.map((cat) => `
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center bg-white border border-teal-300 rounded-xl p-3">
+                                <label for="${cat.id}" class="lg:col-span-6 text-sm sm:text-lg font-black text-teal-950 leading-snug">
+                                    ${escapeHtml(cat.label)}
+                                </label>
+                                <div class="lg:col-span-6">
+                                    <select id="${cat.id}" class="w-full text-sm sm:text-lg font-bold px-3 py-2.5 rounded-xl border-2 border-teal-600 bg-slate-50 focus:border-amber-500 outline-none">
+                                        ${cat.options.map(o => `<option value="${o.value}">${escapeHtml(o.text)}</option>`).join('')}
+                                    </select>
+                                </div>
+                            </div>
+                        `).join('')}
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                            <div id="builder-warn" class="hidden text-rose-700 font-black text-sm sm:text-base">
+                                <i class="fa-solid fa-triangle-exclamation mr-1"></i>Обери варіанти в усіх рядках перед перевіркою!
+                            </div>
+                            <button id="bld-submit-btn" onclick="submitBuilderTask()"
+                                    class="ml-auto btn-interactive bg-teal-700 hover:bg-teal-800 disabled:bg-slate-400 text-white font-black text-lg sm:text-xl px-6 py-2.5 rounded-xl shadow flex items-center gap-2">
+                                <i class="fa-solid fa-check-double"></i>Перевірити вибір
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="task-feedback" class="hidden rounded-2xl p-5 space-y-2 text-lg sm:text-2xl font-bold"></div>
+                </div>
+            `;
+        }
+
+        function submitBuilderTask() {
+            if (state.answeredSlides[state.currentSlide]) return;
+            const slide = slides[state.currentSlide];
+            const values = slide.categories.map(c => document.getElementById(c.id).value);
+
+            if (values.some(v => !v)) {
+                document.getElementById('builder-warn').classList.remove('hidden');
+                scheduleFit();
+                return;
+            }
+            document.getElementById('builder-warn').classList.add('hidden');
+
+            let correctCount = 0;
+            slide.categories.forEach(c => {
+                const sel = document.getElementById(c.id);
+                sel.disabled = true;
+                if (sel.value === c.correct) {
+                    correctCount += 1;
+                    sel.className = 'w-full text-sm sm:text-lg font-black px-3 py-2.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-950';
+                } else {
+                    sel.className = 'w-full text-sm sm:text-lg font-bold px-3 py-2.5 rounded-xl border-2 border-rose-500 bg-rose-50 text-rose-950';
+                }
+            });
+
+            document.getElementById('bld-submit-btn').disabled = true;
+            const isCorrect = correctCount === slide.categories.length;
+            state.answeredSlides[state.currentSlide] = { isCorrect, topicLabel: slide.topicLabel };
+
+            if (isCorrect) {
+                state.score += 1;
+                document.getElementById('score-val').textContent = state.score;
+            }
+
+            showTaskFeedback(
+                isCorrect,
+                isCorrect ? 'Бездоганно! Усі 3 джерела підібрано точно (+1 бал)!' : `Правильно визначено ${correctCount} із ${slide.categories.length} ситуацій (0 балів).`,
+                isCorrect ? null : slide.correctSummaryText,
+                slide.explanation
+            );
+        }
+
+        /* Універсальний класифікатор (Завдання 3/12 і 9/12) */
+        function renderClassifySlide(slide) {
+            return `
+                <div class="slide-card rounded-3xl p-5 sm:p-9 space-y-5 border-teal-500">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-teal-100 pb-3">
+                        <span class="bg-teal-800 text-amber-300 border border-amber-400 font-black text-lg sm:text-xl px-5 py-1.5 rounded-2xl shadow-sm">
+                            <i class="fa-solid fa-layer-group mr-2"></i>Інтерактивне завдання ${slide.taskNum} із 12
+                        </span>
+                        <span class="bg-amber-100 text-amber-950 font-extrabold text-base sm:text-lg px-4 py-1.5 rounded-full border border-amber-300">
+                            Класифікація • +1 бал
+                        </span>
+                    </div>
+
+                    <h2 class="text-xl sm:text-2xl md:text-3xl font-black text-slate-900 leading-snug">
+                        ${escapeHtml(slide.prompt)}
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        ${slide.items.map((item, idx) => `
+                            <div id="cls-row-${idx}" class="bg-slate-50 border-2 border-slate-300 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <span class="text-sm sm:text-base font-bold text-slate-900 leading-snug">${idx + 1}. ${escapeHtml(item.text)}</span>
+                                <select id="cls-sel-${idx}" class="text-sm sm:text-base font-extrabold px-2.5 py-1.5 rounded-lg border-2 border-teal-600 bg-white shrink-0">
+                                    <option value="">— Обери —</option>
+                                    ${slide.categories.map(cat => `<option value="${cat.value}">${escapeHtml(cat.label)}</option>`).join('')}
+                                </select>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div id="cls-warn" class="hidden text-rose-700 font-black text-sm sm:text-base">
+                            <i class="fa-solid fa-triangle-exclamation mr-1"></i>Обери відповідь для всіх ${slide.items.length} пунктів!
+                        </div>
+                        <button id="cls-submit-btn" onclick="submitClassifyTask()"
+                                class="ml-auto btn-interactive bg-teal-700 hover:bg-teal-800 disabled:bg-slate-400 text-white font-black text-lg sm:text-xl px-6 py-2.5 rounded-xl shadow flex items-center gap-2">
+                            <i class="fa-solid fa-check"></i>Перевірити розподіл
+                        </button>
+                    </div>
+
+                    <div id="task-feedback" class="hidden rounded-2xl p-5 space-y-2 text-lg sm:text-2xl font-bold"></div>
+                </div>
+            `;
+        }
+
+        function submitClassifyTask() {
+            if (state.answeredSlides[state.currentSlide]) return;
+            const slide = slides[state.currentSlide];
+            const chosen = slide.items.map((_, idx) => document.getElementById(`cls-sel-${idx}`).value);
+
+            if (chosen.some(v => !v)) {
+                document.getElementById('cls-warn').classList.remove('hidden');
+                scheduleFit();
+                return;
+            }
+            document.getElementById('cls-warn').classList.add('hidden');
+
+            let correctCount = 0;
+            slide.items.forEach((item, idx) => {
+                const sel = document.getElementById(`cls-sel-${idx}`);
+                const row = document.getElementById(`cls-row-${idx}`);
+                sel.disabled = true;
+                if (sel.value === item.correct) {
+                    correctCount += 1;
+                    row.className = 'bg-emerald-50 border-2 border-emerald-500 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2';
+                } else {
+                    row.className = 'bg-rose-50 border-2 border-rose-500 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2';
+                }
+            });
+
+            document.getElementById('cls-submit-btn').disabled = true;
+            const isCorrect = correctCount === slide.items.length;
+            state.answeredSlides[state.currentSlide] = { isCorrect, topicLabel: slide.topicLabel };
+
+            if (isCorrect) {
+                state.score += 1;
+                document.getElementById('score-val').textContent = state.score;
+            }
+
+            showTaskFeedback(
+                isCorrect,
+                isCorrect ? `Усі ${slide.items.length} пунктів розподілено безпомилково! +1 бал!` : `Правильно визначено ${correctCount} із ${slide.items.length} пунктів (0 балів).`,
+                isCorrect ? null : slide.correctSummaryText,
+                slide.explanation
+            );
+        }
+
+        /* Фінансовий калькулятор лізингу (Завдання 11/12) */
+        function renderFinanceCalcSlide(slide) {
+            return `
+                <div class="slide-card rounded-3xl p-5 sm:p-9 space-y-5 border-teal-500">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-teal-100 pb-3">
+                        <span class="bg-teal-800 text-amber-300 border border-amber-400 font-black text-lg sm:text-xl px-5 py-1.5 rounded-2xl shadow-sm">
+                            <i class="fa-solid fa-calculator mr-2"></i>Фінансова задача ${slide.taskNum} із 12
+                        </span>
+                        <span class="bg-amber-100 text-amber-950 font-extrabold text-base sm:text-lg px-4 py-1.5 rounded-full border border-amber-300">
+                            Розрахунок лізингу • +1 бал
+                        </span>
+                    </div>
+
+                    <h2 class="text-xl sm:text-2xl md:text-3xl font-black text-slate-900 leading-snug">
+                        ${escapeHtml(slide.prompt)}
+                    </h2>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                        <div class="lg:col-span-5 bg-amber-50 border-2 border-amber-400 rounded-2xl p-4 sm:p-5 space-y-2 text-sm sm:text-lg font-bold text-slate-800 flex flex-col justify-center">
+                            <div class="text-lg sm:text-xl font-black text-amber-950">Умови договору лізингу:</div>
+                            ${slide.scenarioLines.map(line => `<div>${escapeHtml(line)}</div>`).join('')}
+                        </div>
+
+                        <div class="lg:col-span-7 bg-teal-50 border-2 border-teal-500 rounded-2xl p-4 sm:p-5 space-y-3 flex flex-col justify-center">
+                            <div>
+                                <label for="fin-q1" class="block text-sm sm:text-lg font-black text-teal-950 mb-1">${escapeHtml(slide.q1Label)}</label>
+                                <div class="flex items-center gap-2">
+                                    <input id="fin-q1" type="number" placeholder="Введи число без пробілів"
+                                           onkeydown="if(event.key==='Enter') document.getElementById('fin-q2').focus()"
+                                           class="w-full text-lg sm:text-xl font-mono font-bold px-3.5 py-2.5 rounded-xl border-2 border-teal-600 bg-white outline-none focus:border-amber-500">
+                                    <span class="font-black text-lg text-slate-700">грн</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="fin-q2" class="block text-sm sm:text-lg font-black text-teal-950 mb-1">${escapeHtml(slide.q2Label)}</label>
+                                <div class="flex items-center gap-2">
+                                    <input id="fin-q2" type="number" placeholder="Введи число без пробілів"
+                                           onkeydown="if(event.key==='Enter') submitFinanceCalc()"
+                                           class="w-full text-lg sm:text-xl font-mono font-bold px-3.5 py-2.5 rounded-xl border-2 border-teal-600 bg-white outline-none focus:border-amber-500">
+                                    <span class="font-black text-lg text-slate-700">грн</span>
+                                </div>
+                            </div>
+                            <button id="fin-submit-btn" onclick="submitFinanceCalc()"
+                                    class="w-full btn-interactive bg-teal-700 hover:bg-teal-800 disabled:bg-slate-400 text-white font-black text-lg sm:text-xl py-2.5 rounded-xl shadow flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-check-circle"></i>Перевірити розрахунок
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="fin-warn" class="hidden bg-amber-100 border-2 border-amber-400 text-amber-950 font-bold text-lg px-4 py-2 rounded-xl">
+                        <i class="fa-solid fa-keyboard mr-2"></i>Заповни обидва числові поля перед перевіркою!
+                    </div>
+
+                    <div id="task-feedback" class="hidden rounded-2xl p-5 space-y-2 text-lg sm:text-2xl font-bold"></div>
+                </div>
+            `;
+        }
+
+        function submitFinanceCalc() {
+            if (state.answeredSlides[state.currentSlide]) return;
+            const slide = slides[state.currentSlide];
+            const inp1 = document.getElementById('fin-q1');
+            const inp2 = document.getElementById('fin-q2');
+
+            if (inp1.value.trim() === '' || inp2.value.trim() === '') {
+                document.getElementById('fin-warn').classList.remove('hidden');
+                scheduleFit();
+                return;
+            }
+            document.getElementById('fin-warn').classList.add('hidden');
+
+            const v1 = Number(inp1.value.trim());
+            const v2 = Number(inp2.value.trim());
+            const isCorrect = (v1 === slide.q1Correct) && (v2 === slide.q2Correct);
+
+            state.answeredSlides[state.currentSlide] = { isCorrect, topicLabel: slide.topicLabel };
+            inp1.disabled = true;
+            inp2.disabled = true;
+            document.getElementById('fin-submit-btn').disabled = true;
+
+            inp1.className = v1 === slide.q1Correct
+                ? 'w-full text-lg sm:text-xl font-mono font-black px-3.5 py-2.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-950'
+                : 'w-full text-lg sm:text-xl font-mono font-bold px-3.5 py-2.5 rounded-xl border-2 border-rose-500 bg-rose-50 text-rose-950';
+
+            inp2.className = v2 === slide.q2Correct
+                ? 'w-full text-lg sm:text-xl font-mono font-black px-3.5 py-2.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-950'
+                : 'w-full text-lg sm:text-xl font-mono font-bold px-3.5 py-2.5 rounded-xl border-2 border-rose-500 bg-rose-50 text-rose-950';
+
+            if (isCorrect) {
+                state.score += 1;
+                document.getElementById('score-val').textContent = state.score;
+            }
+
+            showTaskFeedback(
+                isCorrect,
+                isCorrect ? 'Фінансовий розрахунок точний! +1 бал!' : 'У розрахунках є помилка (0 балів).',
+                isCorrect ? null : `Аванс = ${slide.q1Correct} грн; Загальна сума виплат = ${slide.q2Correct} грн`,
+                slide.explanation
+            );
+        }
+
+        function showTaskFeedback(isCorrect, heading, correctAnswerText, explanation) {
+            const fb = document.getElementById('task-feedback');
+            fb.classList.remove('hidden');
+
+            if (isCorrect) {
+                fb.className = 'bg-emerald-50 border-3 border-emerald-500 text-emerald-950 rounded-2xl p-5 sm:p-6 space-y-2 text-lg sm:text-2xl font-bold';
+                fb.innerHTML = `
+                    <div class="text-2xl sm:text-3xl font-black text-emerald-700">
+                        <i class="fa-solid fa-circle-check mr-2"></i>${escapeHtml(heading)}
+                    </div>
+                    <p class="leading-snug"><strong>Пояснення:</strong> ${escapeHtml(explanation)}</p>
+                `;
+            } else {
+                fb.className = 'bg-rose-50 border-3 border-rose-500 text-rose-950 rounded-2xl p-5 sm:p-6 space-y-2 text-lg sm:text-2xl font-bold';
+                fb.innerHTML = `
+                    <div class="text-2xl sm:text-3xl font-black text-rose-700">
+                        <i class="fa-solid fa-circle-xmark mr-2"></i>${escapeHtml(heading)}
+                    </div>
+                    ${correctAnswerText ? `
+                        <p class="text-emerald-950 bg-emerald-100 border border-emerald-400 rounded-xl px-4 py-2 leading-snug">
+                            <strong>Правильна відповідь:</strong> <span>${escapeHtml(correctAnswerText)}</span>
+                        </p>
+                    ` : ''}
+                    <p class="leading-snug"><strong>Пояснення:</strong> ${escapeHtml(explanation)}</p>
+                `;
+            }
+
+            updateFooterControls();
+            scheduleFit();
+        }
+
+        /* =========================================================================
+           7. ФІНАЛЬНИЙ СЕРТИФІКАТ + ІНТЕРАКТИВНА РЕФЛЕКСІЯ (ЯК У index (2))
+           ========================================================================= */
+        function buildSummarySlide() {
+            const fullName = `${state.firstName} ${state.lastName}`.trim() || 'Учень / учениця 9 класу';
+            const score = state.score;
+            const mistakes = Object.values(state.answeredSlides)
+                .filter(a => !a.isCorrect)
+                .map(a => a.topicLabel);
+
+            let levelTitle = '';
+            let levelColor = '';
+            let wishText = '';
+
+            if (score >= 10) {
+                levelTitle = 'Високий рівень • Фінансовий навігатор';
+                levelColor = 'bg-emerald-100 text-emerald-900 border-emerald-500';
+                wishText = `Чудовий результат, ${state.firstName}! Ти вмієш оцінювати стартові витрати, розумієш ліцензування, дропшипінг, джерела капіталу та лізинг!`;
+            } else if (score >= 7) {
+                levelTitle = 'Достатній рівень';
+                levelColor = 'bg-amber-100 text-amber-950 border-amber-500';
+                wishText = `Молодець, ${state.firstName}! Ти добре орієнтуєшся в темі. Повтори зазначені питання — і досягнеш максимальних 12 балів!`;
+            } else if (score >= 4) {
+                levelTitle = 'Середній рівень';
+                levelColor = 'bg-amber-100 text-amber-900 border-amber-500';
+                wishText = `Непоганий старт, ${state.firstName}! Зверни увагу на різницю між лізингом і кредитом, а також ролі статутного капіталу й ліцензування.`;
+            } else {
+                levelTitle = 'Початковий рівень';
+                levelColor = 'bg-rose-100 text-rose-900 border-rose-500';
+                wishText = `Не здавайся, ${state.firstName}! Переглянь ще раз схеми та графіки уроку й спробуй пройти завдання повторно.`;
+            }
+
+            const recommendationHtml = mistakes.length > 0
+                ? `<div class="bg-amber-50 border-2 border-amber-400 rounded-2xl p-4 sm:p-5 h-full flex flex-col justify-center">
+                        <p class="text-lg sm:text-xl font-black text-amber-950 mb-2">
+                            <i class="fa-solid fa-compass mr-2 text-amber-600"></i>Повтори ці питання теми:
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            ${[...new Set(mistakes)].map(m => `<span class="bg-white border border-amber-400 text-amber-950 font-bold text-sm sm:text-base px-3.5 py-1 rounded-xl leading-tight">${escapeHtml(m)}</span>`).join('')}
+                        </div>
+                   </div>`
+                : `<div class="bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-4 sm:p-5 h-full flex items-center justify-center text-center text-lg sm:text-xl font-black text-emerald-900">
+                        <span><i class="fa-solid fa-crown text-amber-500 mr-2"></i>Жодної помилки! Усі 12 завдань виконано на найвищий бал!</span>
+                   </div>`;
+
+            return `
+                <div class="slide-card rounded-3xl p-6 sm:p-9 space-y-6 border-teal-500">
+                    <!-- Шапка сертифіката (вирівнювання як у index (2)) -->
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-5 bg-gradient-to-r from-teal-50 via-amber-50/70 to-emerald-50 border-2 border-teal-500 rounded-3xl p-6">
+                        <div class="space-y-2 text-center md:text-left">
+                            <span class="inline-block bg-teal-800 text-amber-300 border border-amber-400 font-black text-base px-4 py-1 rounded-full uppercase">
+                                Гроші — не старт, а інструмент • Підсумок
+                            </span>
+                            <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 leading-tight">${escapeHtml(fullName)}</h2>
+                            <span class="inline-block border-2 font-black text-lg sm:text-xl px-4 py-1 rounded-xl ${levelColor}">${levelTitle}</span>
+                        </div>
+                        <div class="bg-white border-4 border-amber-400 rounded-3xl px-8 py-4 text-center shadow-md shrink-0">
+                            <div class="text-base font-black text-slate-500 uppercase">Твій результат</div>
+                            <div class="text-5xl sm:text-6xl font-black text-teal-800 leading-none mt-1">${score} <span class="text-3xl text-slate-400">/ 12</span></div>
+                            <div class="text-sm font-extrabold text-teal-900 mt-1">балів</div>
+                        </div>
+                    </div>
+
+                    <!-- 3 головні тези уроку -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-base sm:text-lg font-bold">
+                        <div class="bg-teal-50 border-2 border-teal-300 rounded-2xl p-4 space-y-1">
+                            <div class="text-xl font-black text-teal-950">1. Ідея + ресурси</div>
+                            <p class="text-slate-800">Для старту не завжди потрібен великий капітал — іноді достатньо наявних ресурсів.</p>
+                        </div>
+                        <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 space-y-1">
+                            <div class="text-xl font-black text-amber-950">2. Різні джерела</div>
+                            <p class="text-slate-800">Власні кошти, позики, інвестиції, кредити, держпрограми чи краудфандинг — обирай свідомо!</p>
+                        </div>
+                        <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4 space-y-1">
+                            <div class="text-xl font-black text-emerald-950">3. Сила лізингу</div>
+                            <p class="text-slate-800">Доступ до сучасної техніки без повної оплати одразу з можливістю викупу або повернення.</p>
+                        </div>
+                    </div>
+
+                    <!-- Рефлексія + Рекомендації -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+                        <div class="lg:col-span-6 bg-slate-50 border-2 border-slate-300 rounded-2xl p-4 sm:p-5 space-y-3 h-full flex flex-col justify-center">
+                            <div class="text-lg sm:text-xl font-black text-slate-900">
+                                <i class="fa-solid fa-compass-drafting text-teal-700 mr-1.5"></i>Рефлексія: обери свою позначку!
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <button id="ref-btn-0" onclick="selectReflection(0)" class="px-3 py-1.5 rounded-xl text-sm sm:text-base font-extrabold border-2 border-teal-500 bg-white hover:bg-teal-50">🧭 Маю компас</button>
+                                <button id="ref-btn-1" onclick="selectReflection(1)" class="px-3 py-1.5 rounded-xl text-sm sm:text-base font-extrabold border-2 border-amber-500 bg-white hover:bg-amber-50">🗺️ Бачу маршрут</button>
+                                <button id="ref-btn-2" onclick="selectReflection(2)" class="px-3 py-1.5 rounded-xl text-sm sm:text-base font-extrabold border-2 border-rose-400 bg-white hover:bg-rose-50">📜 Потрібна карта</button>
+                            </div>
+                            <div id="ref-status" class="text-sm sm:text-base font-bold text-slate-700 leading-snug">
+                                ${escapeHtml(wishText)}
+                            </div>
+                        </div>
+                        <div class="lg:col-span-6">
+                            ${recommendationHtml}
+                        </div>
+                    </div>
+
+                    <!-- Кнопка повторного проходження по центру знизу (як у index (2)) -->
+                    <div class="flex justify-center pt-2">
+                        <button onclick="window.location.reload()" class="btn-interactive bg-teal-900 hover:bg-teal-950 text-amber-300 border-2 border-amber-400 font-black text-xl sm:text-2xl px-8 py-4 rounded-2xl shadow-lg flex items-center gap-3">
+                            <i class="fa-solid fa-rotate-right"></i>Пройти ще раз
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectReflection(idx) {
+            const labels = [
+                '🧭 «Маю компас» — ти впевнено пояснюєш вибір фінансового рішення для конкретної ситуації!',
+                '🗺️ «Бачу маршрут, але потрібні уточнення» — основне зрозуміло; за бажанням переглянь складні слайди!',
+                '📜 «Потрібна лоцманська карта» — варто повернутися до теорії та ще раз розібратися в темі!'
+            ];
+            [0, 1, 2].forEach(i => {
+                const btn = document.getElementById(`ref-btn-${i}`);
+                if (!btn) return;
+                btn.className = i === idx
+                    ? 'px-3 py-1.5 rounded-xl text-sm sm:text-base font-black border-2 bg-teal-700 text-amber-300 border-teal-900 shadow'
+                    : 'px-3 py-1.5 rounded-xl text-sm sm:text-base font-extrabold border-2 border-slate-300 bg-white text-slate-600 opacity-75';
+            });
+            const status = document.getElementById('ref-status');
+            if (status) {
+                status.innerHTML = `<span class="text-teal-900 font-black">${escapeHtml(labels[idx])}</span>`;
+            }
+            scheduleFit();
+        }
+
+        /* =========================================================================
+           8. ІНТЕРАКТИВНЕ «МОРЕ МОЖЛИВОСТЕЙ» (СЛАЙД 12)
+           ========================================================================= */
+        function selectCapitalSource(idx) {
+            const s = capitalSources[idx];
+            if (!s) return;
+
+            capitalSources.forEach((_, i) => {
+                const btn = document.getElementById(`cap-btn-${i}`);
+                if (btn) {
+                    btn.className = i === idx
+                        ? 'px-3 py-1.5 rounded-xl text-sm sm:text-base font-black border-2 bg-teal-700 text-amber-300 border-teal-900 shadow-sm transition'
+                        : 'px-3 py-1.5 rounded-xl text-sm sm:text-base font-extrabold border-2 bg-white hover:bg-teal-50 text-teal-950 border-teal-300 transition';
+                }
+                const boat = document.getElementById(`boat-${i}`);
+                if (boat) {
+                    const sail = boat.querySelector('polygon');
+                    if (sail) {
+                        sail.setAttribute('fill', i === idx ? '#fef3c7' : '#ffffff');
+                        sail.setAttribute('stroke-width', i === idx ? '4' : '2.5');
+                    }
+                }
+            });
+
+            const panel = document.getElementById('capital-info-panel');
+            if (panel) {
+                panel.innerHTML = `
+                    <div class="text-xl sm:text-2xl font-black text-teal-950 leading-tight">${escapeHtml(s.title)}</div>
+                    <p class="text-sm sm:text-base font-bold text-slate-800 leading-snug">${escapeHtml(s.desc)}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm font-bold">
+                        <div class="bg-emerald-50 border border-emerald-400 rounded-xl p-2.5 text-emerald-950">
+                            <strong>✅ Плюс:</strong> ${escapeHtml(s.pros)}
+                        </div>
+                        <div class="bg-rose-50 border border-rose-400 rounded-xl p-2.5 text-rose-950">
+                            <strong>⚠️ Ризик:</strong> ${escapeHtml(s.risks)}
+                        </div>
+                    </div>
+                    <!-- Точні індикатори доступності та фінансового ризику -->
+                    <div class="grid grid-cols-2 gap-3 pt-1 text-xs font-black">
+                        <div>
+                            <div class="flex justify-between text-teal-900 mb-0.5"><span>Доступність на старті</span><span>${s.accessPct}%</span></div>
+                            <div class="w-full h-2.5 bg-white rounded-full border border-teal-300 overflow-hidden">
+                                <div class="h-full bg-teal-600 rounded-full transition-all duration-300" style="width:${s.accessPct}%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-rose-900 mb-0.5"><span>Рівень ризику / зобов’язань</span><span>${s.riskPct}%</span></div>
+                            <div class="w-full h-2.5 bg-white rounded-full border border-rose-300 overflow-hidden">
+                                <div class="h-full bg-rose-500 rounded-full transition-all duration-300" style="width:${s.riskPct}%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            scheduleFit();
+        }
+
+        /* =========================================================================
+           9. НАВІГАЦІЯ ТА ПЕРЕВІРКА ВВЕДЕННЯ ІМЕНІ
+           ========================================================================= */
+        function handleNameInput() {
+            state.firstName = document.getElementById('inp-firstname').value.trim();
+            state.lastName = document.getElementById('inp-lastname').value.trim();
+            const errEl = document.getElementById('intro-error');
+            if (errEl && !errEl.classList.contains('hidden')) {
+                errEl.classList.add('hidden');
+                scheduleFit();
+            }
+            updateFooterControls();
+        }
+
+        function updateFooterControls() {
+            const slide = slides[state.currentSlide];
+            const nextBtn = document.getElementById('next-btn');
+            const nextLabel = document.getElementById('next-btn-label');
+            const hint = document.getElementById('footer-hint');
+            const footer = document.getElementById('lesson-footer');
+
+            if (slide.type === 'summary') {
+                footer.classList.add('hidden');
+                return;
+            }
+            footer.classList.remove('hidden');
+
+            const isTaskSlide = ['choice', 'builder', 'classify', 'finance_calc'].includes(slide.type);
+
+            if (slide.type === 'intro') {
+                nextLabel.textContent = 'Розпочати урок';
+                nextBtn.disabled = false;
+                hint.innerHTML = `<i class="fa-solid fa-circle-info text-teal-700"></i><span>Введи ім’я та прізвище, щоб розпочати</span>`;
+            } else if (isTaskSlide) {
+                const answered = Boolean(state.answeredSlides[state.currentSlide]);
+                nextBtn.disabled = !answered;
+                nextLabel.textContent = state.currentSlide === slides.length - 2 ? 'До підсумку' : 'Далі';
+                hint.innerHTML = answered
+                    ? `<i class="fa-solid fa-circle-check text-emerald-600"></i><span>Відповідь зараховано! Натисни «Далі», щоб продовжити.</span>`
+                    : `<i class="fa-solid fa-hand text-amber-500"></i><span>Виконай завдання на цьому слайді (1 спроба).</span>`;
+            } else {
+                nextBtn.disabled = false;
+                nextLabel.textContent = 'Далі';
+                hint.innerHTML = `<i class="fa-solid fa-book-open text-teal-700"></i><span>Ознайомся з матеріалом і натисни «Далі»</span>`;
+            }
+        }
+
+        function goNextSlide() {
+            const slide = slides[state.currentSlide];
+            if (slide.type === 'intro') {
+                const fn = document.getElementById('inp-firstname').value.trim();
+                const ln = document.getElementById('inp-lastname').value.trim();
+                if (!fn || !ln) {
+                    document.getElementById('intro-error').classList.remove('hidden');
+                    scheduleFit();
+                    if (!fn) document.getElementById('inp-firstname').focus();
+                    else document.getElementById('inp-lastname').focus();
+                    return;
+                }
+                state.firstName = fn;
+                state.lastName = ln;
+            }
+
+            const isTaskSlide = ['choice', 'builder', 'classify', 'finance_calc'].includes(slide.type);
+            if (isTaskSlide && !state.answeredSlides[state.currentSlide]) return;
+
+            if (state.currentSlide < slides.length - 1) {
+                state.currentSlide += 1;
+                renderCurrentSlide();
+            }
+        }
+
+        /* =========================================================================
+           10. АВТОМАСШТАБУВАННЯ СЛАЙДА ПІД ЕКРАН (ЯК У index (2))
+           ========================================================================= */
+        let fitRafId = null;
+        let fitTimers = [];
+
+        function scheduleFit() {
+            fitSlideToViewport();
+            if (fitRafId) cancelAnimationFrame(fitRafId);
+            fitTimers.forEach(t => clearTimeout(t));
+            fitTimers = [];
+
+            fitRafId = requestAnimationFrame(() => {
+                fitSlideToViewport();
+                fitRafId = requestAnimationFrame(() => {
+                    fitSlideToViewport();
+                    fitRafId = null;
+                });
+            });
+
+            // Додаткові перерахунки після підвантаження динамічних стилів Tailwind CDN
+            fitTimers.push(setTimeout(() => fitSlideToViewport(), 80));
+            fitTimers.push(setTimeout(() => fitSlideToViewport(), 240));
+        }
+
+        function fitSlideToViewport() {
+            const viewport = document.getElementById('slide-viewport');
+            const container = document.getElementById('slide-container');
+            if (!viewport || !container) return;
+
+            const card = container.firstElementChild;
+            if (!card) return;
+
+            const vStyle = window.getComputedStyle(viewport);
+            const padY = parseFloat(vStyle.paddingTop) + parseFloat(vStyle.paddingBottom);
+            const padX = parseFloat(vStyle.paddingLeft) + parseFloat(vStyle.paddingRight);
+            const availH = Math.max(180, viewport.clientHeight - padY - 4);
+            const contentW = Math.max(240, viewport.clientWidth - padX);
+            const scrollBlocks = card.querySelectorAll('.overflow-x-auto');
+
+            viewport.style.overflowY = 'hidden';
+            viewport.classList.add('items-center');
+            viewport.classList.remove('items-start');
+
+            // Автоматичний бінарний пошук максимально великого шрифту під обсяг контенту слайда (як у index (2))
+            let low = 8.0;
+            let high = 44.0;
+            let best = low;
+
+            for (let i = 0; i < 16; i++) {
+                const mid = (low + high) / 2;
+                document.documentElement.style.fontSize = mid.toFixed(2) + 'px';
+
+                const cardH = Math.max(card.offsetHeight, card.scrollHeight + 6);
+                const fitsH = cardH <= availH;
+                const fitsW = (card.scrollWidth <= card.clientWidth + 1) && (card.offsetWidth <= contentW + 1);
+
+                let fitsInner = true;
+                if (mid > 12.5) {
+                    for (let j = 0; j < scrollBlocks.length; j++) {
+                        if (scrollBlocks[j].scrollWidth > scrollBlocks[j].clientWidth + 2) {
+                            fitsInner = false;
+                            break;
+                        }
+                    }
+                }
+
+                if (fitsH && fitsW && fitsInner) {
+                    best = mid;
+                    low = mid;
+                } else {
+                    high = mid;
+                }
+            }
+
+            document.documentElement.style.fontSize = best.toFixed(2) + 'px';
+
+            const finalH = Math.max(card.offsetHeight, card.scrollHeight + 6);
+            if (finalH > availH + 2) {
+                viewport.style.overflowY = 'auto';
+                viewport.classList.remove('items-center');
+                viewport.classList.add('items-start');
+            } else {
+                viewport.style.overflowY = 'hidden';
+                viewport.classList.add('items-center');
+                viewport.classList.remove('items-start');
+            }
+        }
+
+        function toggleFullscreen() {
+            try {
+                if (!document.fullscreenElement) {
+                    document.documentElement.requestFullscreen().catch(() => {});
+                } else if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            } catch (e) {
+                // Ігноруємо обмеження iFrame для повноекранного режиму
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        window.addEventListener('resize', () => scheduleFit());
+        document.addEventListener('fullscreenchange', () => setTimeout(scheduleFit, 60));
+
+        window.onload = function () {
+            shuffleChoiceSlides();
+            const viewport = document.getElementById('slide-viewport');
+            if (window.ResizeObserver && viewport) {
+                const ro = new ResizeObserver(() => fitSlideToViewport());
+                ro.observe(viewport);
+            }
+            renderCurrentSlide();
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(() => scheduleFit());
+            }
+        };
+    </script>
+</body>
+</html>
